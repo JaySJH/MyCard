@@ -20,7 +20,12 @@ struct AddDeckView: View {
                         formHeader(title: "新增單字庫", subtitle: "建立專屬的單字學習分類")
 
                         // Name Field
-                        mujiField(label: "單字庫名稱 *", placeholder: "例如：多益核心詞彙、日常會話...", text: $name)
+                        mujiField(
+                            label: "單字庫名稱 *",
+                            placeholder: "例如：多益核心詞彙、日常會話...",
+                            text: $name,
+                            accessibilityIdentifier: "deck.name.input"
+                        )
 
                         // Description
                         mujiField(label: "備註說明", placeholder: "選填，簡要描述此字卡庫內容...", text: $description)
@@ -100,7 +105,7 @@ struct AddDeckView: View {
     }
 
     var actionButtons: some View {
-        let isValid = !name.trimmingCharacters(in: .whitespaces).isEmpty
+        let isValid = CardValidation.isValidDeckName(name)
         return HStack(spacing: 12) {
             Button {
                 Haptics.light()
@@ -135,6 +140,7 @@ struct AddDeckView: View {
                     .background(isValid ? Color.mujiTextPrimary : Color.mujiTextMuted)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
+            .accessibilityIdentifier("deck.save")
             .buttonStyle(MujiPressableButtonStyle())
             .disabled(!isValid)
         }
@@ -294,8 +300,7 @@ struct AddCardView: View {
     @State private var savedBannerText: String? = nil
 
     var canSave: Bool {
-        !word.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        !definition.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        CardValidation.isValidCard(word: word, definition: definition)
     }
 
     var body: some View {
@@ -533,8 +538,7 @@ struct EditCardView: View {
     }
 
     var canSave: Bool {
-        !word.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        !definition.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        CardValidation.isValidCard(word: word, definition: definition)
     }
 
     var body: some View {
@@ -732,7 +736,8 @@ func mujiField(
     text: Binding<String>,
     isMultiline: Bool = false,
     showPronunciationPreview: Bool = false,
-    pronunciationContext: String = ""
+    pronunciationContext: String = "",
+    accessibilityIdentifier: String? = nil
 ) -> some View {
     VStack(alignment: .leading, spacing: 6) {
         HStack {
@@ -772,6 +777,7 @@ func mujiField(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
                         .stroke(Color.mujiBorder, lineWidth: 0.75)
                 )
+                .accessibilityIdentifier(accessibilityIdentifier ?? "")
         } else {
             TextField(placeholder, text: text)
                 .font(.system(size: 14))
@@ -784,6 +790,7 @@ func mujiField(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
                         .stroke(Color.mujiBorder, lineWidth: 0.75)
                 )
+                .accessibilityIdentifier(accessibilityIdentifier ?? "")
         }
     }
 }

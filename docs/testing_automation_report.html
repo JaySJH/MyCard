@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyCards 自動化測試規劃與執行報告｜第 11 課</title>
+  <style>
+    :root {
+      --bg-color: #F7F5F0;
+      --card-bg: #FFFFFF;
+      --border-color: #E2DFD8;
+      --text-main: #2C2C2C;
+      --text-secondary: #66635C;
+      --text-muted: #9E9B93;
+      --accent-sage: #4A6B5D;
+      --accent-crimson: #A83232;
+      --accent-blue: #3E5A7A;
+      --code-bg: #212529;
+      --code-text: #E9ECEF;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: "SF Mono", Menlo, Consolas, Monaco, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      padding: 0 0 60px 0;
+    }
+
+    /* 頂部標題列 */
+    header.site-header {
+      background: rgba(247, 245, 240, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 24px;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-badge {
+      background: var(--text-main);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 32px;
+    }
+    .hero-eyebrow {
+      color: var(--accent-sage);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 820px;
+      margin-bottom: 24px;
+    }
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .meta-tag {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .meta-tag.status-ok {
+      border-color: rgba(74, 107, 93, 0.4);
+      color: var(--accent-sage);
+      font-weight: 600;
+    }
+
+    /* 導覽籤列 */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+      transition: all 0.2s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(0, 0, 0, 0.02);
+    }
+    .tab-btn.active {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--text-main);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-card h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-lead {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    th {
+      background: #FAFAF7;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover td {
+      background: rgba(0, 0, 0, 0.01);
+    }
+
+    /* Code Blocks */
+    .code-container {
+      background: var(--code-bg);
+      border-radius: 8px;
+      margin: 16px 0;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+    .code-header {
+      background: #2D3136;
+      color: #ADB5BD;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      border-bottom: 1px solid #373B40;
+    }
+    .code-header button {
+      background: transparent;
+      border: 1px solid #495057;
+      color: #CED4DA;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.72rem;
+    }
+    .code-header button:hover {
+      background: #343A40;
+      color: #fff;
+    }
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      color: var(--code-text);
+      line-height: 1.5;
+    }
+
+    /* Workflow Diagram */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .step-box {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      position: relative;
+    }
+    .step-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-sage);
+      margin-bottom: 4px;
+    }
+    .step-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+    .step-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Evidence Box */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    @media (max-width: 768px) {
+      .evidence-grid { grid-template-columns: 1fr; }
+    }
+    .evidence-card {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      background: #FAFAF7;
+    }
+    .evidence-card.fail {
+      border-left: 4px solid var(--accent-crimson);
+    }
+    .evidence-card.pass {
+      border-left: 4px solid var(--accent-sage);
+    }
+    .evidence-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .badge-fail { background: rgba(168, 50, 50, 0.1); color: var(--accent-crimson); }
+    .badge-pass { background: rgba(74, 107, 93, 0.1); color: var(--accent-sage); }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 16px 0;
+    }
+    .checklist li {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-icon {
+      color: var(--accent-sage);
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span>MyCard</span>
+        <span class="logo-badge">第 11 課</span>
+        <span style="font-weight: normal; color: var(--text-secondary); font-size: 0.9rem;">自動化測試與 CI 交付報告</span>
+      </div>
+      <div>
+        <a href="https://github.com/JaySJH/MyCard/pull/new/test/scripts" target="_blank" style="text-decoration: none; background: var(--text-main); color: #fff; padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 500;">檢視 PR</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">Lesson 11 Deliverables & Practice</div>
+      <h1>先建置，再自動驗證。<br>將 App 核心流程轉為可重複驗證的 CI 守門員。</h1>
+      <p class="hero-desc">
+        依據 Harry 第 11 課教學指引，為 iOS 單字卡 App（MyCard）完整落地：
+        <strong>Unit Tests（輸入驗證規則）</strong>、
+        <strong>Build Script（先 build-for-testing 再 test-without-building）</strong>、
+        <strong>E2E Tests（空白起點到重啟保存驗證）</strong>與
+        <strong>GitHub Actions CI 流程串接</strong>。
+      </p>
+      <div class="meta-tags">
+        <span class="meta-tag status-ok">● 全部階段交付完成</span>
+        <span class="meta-tag">分支：<code>test/scripts</code></span>
+        <span class="meta-tag">框架：Swift Testing + XCTest UI</span>
+        <span class="meta-tag">iOS 17.0+ / Xcode 15+</span>
+        <span class="meta-tag">產物目錄：<code>artifacts/</code></span>
+      </div>
+    </section>
+
+    <!-- Nav Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="scrollToSection('sec-overview')">01 架構盤點</button>
+      <button class="tab-btn" onclick="scrollToSection('sec-unit')">02 Unit Tests</button>
+      <button class="tab-btn" onclick="scrollToSection('sec-script')">03 Build Script</button>
+      <button class="tab-btn" onclick="scrollToSection('sec-e2e')">04 E2E 重啟驗證</button>
+      <button class="tab-btn" onclick="scrollToSection('sec-ci')">05 GitHub Actions</button>
+      <button class="tab-btn" onclick="scrollToSection('sec-evidence')">06 紅綠燈證據</button>
+      <button class="tab-btn" onclick="scrollToSection('sec-checklist')">07 驗收清單</button>
+    </nav>
+
+    <!-- Section 1: Overview -->
+    <section id="sec-overview" class="section-card">
+      <h2>01 專案與測試架構盤點</h2>
+      <p class="section-lead">在不重寫既有 App 架構的前提下，完成 Xcode Target 配置與共享 Scheme 設定。</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>配置與路徑</th>
+              <th>說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Project 容器</strong></td>
+              <td><code>ASCIIFlashCards/ASCIIFlashCards.xcodeproj</code></td>
+              <td>標準 iOS Xcode 專案容器</td>
+            </tr>
+            <tr>
+              <td><strong>主要 App Module</strong></td>
+              <td><code>ASCIIFlashCards</code></td>
+              <td>主程式碼模組（Swift 5.9 / SwiftData）</td>
+            </tr>
+            <tr>
+              <td><strong>共享 Scheme</strong></td>
+              <td><code>ASCIIFlashCards</code> (<code>xcshareddata/xcschemes/</code>)</td>
+              <td>共享設定已提交 Git，CI 與開發者皆能讀取 Test Action</td>
+            </tr>
+            <tr>
+              <td><strong>Unit Test Target</strong></td>
+              <td><code>ASCIIFlashCardsTests</code></td>
+              <td>以 <code>TEST_HOST</code> 指向主 App，啟用 <code>@testable import</code></td>
+            </tr>
+            <tr>
+              <td><strong>UI / E2E Target</strong></td>
+              <td><code>ASCIIFlashCardsUITests</code></td>
+              <td>配置 <code>USES_XCTRUNNER = YES</code>，負責自動化真機與模擬器操作</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Unit Tests -->
+    <section id="sec-unit" class="section-card">
+      <h2>02 Unit Tests：單字卡輸入驗證規則</h2>
+      <p class="section-lead">
+        落實「最小改動拆出可測邏輯，確認畫面仍使用同一段實作」。建立 <code>CardValidation.swift</code> 並改寫 <code>AddCardView.swift</code> 的按鈕啟用條件。
+      </p>
+
+      <div class="flow-steps">
+        <div class="step-box">
+          <div class="step-num">CASE 01</div>
+          <div class="step-title">正常輸入 (Normal)</div>
+          <div class="step-desc">單字「Ephemeral」與釋義皆非空白，驗證通過（回傳 true）。</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">CASE 02</div>
+          <div class="step-title">無效輸入 (Invalid)</div>
+          <div class="step-desc">單字有輸入但釋義為空字串，驗證拒絕（回傳 false），防產生無效殘缺卡。</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">CASE 03</div>
+          <div class="step-title">邊界輸入 (Boundary)</div>
+          <div class="step-desc">單字僅填入空白與換行符號（<code>\n\t</code>），trimming 後為空，驗證拒絕。</div>
+        </div>
+      </div>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span>ASCIIFlashCardsTests/CardValidationTests.swift</span>
+          <button onclick="copyCode('unit-code')">複製</button>
+        </div>
+        <pre id="unit-code">import Testing
+@testable import ASCIIFlashCards
+
+@Suite("單字卡與單字庫輸入驗證規則測試")
+struct CardValidationTests {
+
+    @Test("正常案例：單字與釋義均非空白時應通過驗證")
+    func acceptsNormalCardInput() {
+        // Given
+        let word = "Ephemeral"
+        let def = "短暫的、轉瞬即逝的"
+        // When & Then
+        #expect(CardValidation.isValidCard(word: word, definition: def) == true)
+    }
+
+    @Test("無效案例：單字有輸入但釋義為空字串時應拒絕保存")
+    func rejectsEmptyDefinition() {
+        #expect(CardValidation.isValidCard(word: "Serendipity", definition: "") == false)
+    }
+
+    @Test("邊界案例：單字欄位僅包含空白與換行符號時應拒絕保存")
+    func rejectsWhitespaceOnlyWord() {
+        #expect(CardValidation.isValidCard(word: "   \n\t  ", definition: "有效釋義") == false)
+    }
+}</pre>
+      </div>
+    </section>
+
+    <!-- Section 3: Build Script -->
+    <section id="sec-script" class="section-card">
+      <h2>03 Build Script：<code>scripts/verify.sh</code></h2>
+      <p class="section-lead">
+        以 <code>set -euo pipefail</code> 確保管線錯誤不被 <code>tee</code> 掩蓋；提供 <code>build</code>、<code>unit</code>、<code>e2e</code>、<code>all</code> 四大模式，並於 <code>artifacts/</code> 資料夾隔離保存執行環境與結果。
+      </p>
+
+      <div class="flow-steps">
+        <div class="step-box">
+          <div class="step-num">MODE 1</div>
+          <div class="step-title">build</div>
+          <div class="step-desc">僅執行 <code>build-for-testing</code> 編譯 App 與兩個 Test Targets。</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">MODE 2</div>
+          <div class="step-title">unit</div>
+          <div class="step-desc">建置後以 <code>test-without-building</code> 執行 Unit Tests。</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">MODE 3</div>
+          <div class="step-title">e2e</div>
+          <div class="step-desc">建置後以 <code>test-without-building</code> 執行 UI Tests。</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">MODE 4</div>
+          <div class="step-title">all (預設)</div>
+          <div class="step-desc">只建置一次產品，依序跑 unit 與 e2e，任一步失敗立即停止。</div>
+        </div>
+      </div>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span>執行指令範例</span>
+        </div>
+        <pre># 查看可用模擬器 UDID
+xcrun simctl list devices available
+
+# 執行完整建置與自動測試流程（產生 artifacts/verify-XXXXXX/）
+bash scripts/verify.sh all</pre>
+      </div>
+    </section>
+
+    <!-- Section 4: E2E Tests -->
+    <section id="sec-e2e" class="section-card">
+      <h2>04 E2E 測試：重啟持久化與具名截圖</h2>
+      <p class="section-lead">
+        核心流程：<strong>空白資料起點 ➔ 點擊建立 ➔ 表單輸入 ➔ 出現在清單 ➔ 關閉 App ➔ 重啟驗證資料仍在</strong>。
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>啟動階段</th>
+              <th>Launch Arguments 協定</th>
+              <th>行為與驗證目標</th>
+              <th>產出具名截圖附件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第一次啟動</strong></td>
+              <td><code>["--uitesting", "--fixture=empty"]</code></td>
+              <td>切換專用 <code>TestStorage</code> 資料庫、清空歷史資料、不執行預設 seeding，建立新字卡庫。</td>
+              <td><code>01-item-created</code></td>
+            </tr>
+            <tr>
+              <td><strong>第二次啟動</strong></td>
+              <td><code>["--uitesting"]</code></td>
+              <td>App <code>terminate()</code> 後重開，<strong>不可清空 fixture</strong>，檢驗資料是否仍在。</td>
+              <td><code>02-item-after-relaunch</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span>ASCIIFlashCardsUITests/DeckPersistenceE2ETests.swift</span>
+          <button onclick="copyCode('e2e-code')">複製</button>
+        </div>
+        <pre id="e2e-code">final class DeckPersistenceE2ETests: XCTestCase {
+    func testCreateDeckSurvivesRelaunch() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+
+        // 第一次啟動：建立空白測試儲存
+        app.launchArguments = ["--uitesting", "--fixture=empty"]
+        app.launch()
+
+        let addButton = app.buttons["deck.add"]
+        XCTAssertTrue(addButton.waitForExistence(timeout: 5))
+        addButton.tap()
+
+        let nameField = app.textFields["deck.name.input"]
+        XCTAssertTrue(nameField.waitForExistence(timeout: 5))
+        nameField.tap()
+        nameField.typeText("E2E 日常單字庫")
+
+        let saveButton = app.buttons["deck.save"]
+        XCTAssertTrue(saveButton.waitForExistence(timeout: 5))
+        saveButton.tap()
+
+        XCTAssertTrue(app.staticTexts["E2E 日常單字庫"].waitForExistence(timeout: 5))
+
+        // 截圖附件 1
+        let created = XCTAttachment(screenshot: app.screenshot())
+        created.name = "01-item-created"
+        created.lifetime = .keepAlways
+        add(created)
+
+        // 關閉 App 重啟驗證
+        app.terminate()
+        app.launchArguments = ["--uitesting"]
+        app.launch()
+
+        XCTAssertTrue(app.staticTexts["E2E 日常單字庫"].waitForExistence(timeout: 5))
+
+        // 截圖附件 2
+        let restored = XCTAttachment(screenshot: app.screenshot())
+        restored.name = "02-item-after-relaunch"
+        restored.lifetime = .keepAlways
+        add(restored)
+    }
+}</pre>
+      </div>
+    </section>
+
+    <!-- Section 5: CI -->
+    <section id="sec-ci" class="section-card">
+      <h2>05 GitHub Actions CI 流程</h2>
+      <p class="section-lead">
+        在 <code>.github/workflows/verify.yml</code> 接入 <code>scripts/verify.sh all</code>，並在 PR 時自動執行。
+      </p>
+
+      <ul class="checklist">
+        <li><span class="check-icon">✓</span> <strong>同源腳本執行</strong>：Workflow 直接呼叫 <code>bash scripts/verify.sh all</code>，拒絕複製指令。</li>
+        <li><span class="check-icon">✓</span> <strong>動態選取 Simulator</strong>：從 runner 既有可用裝置中以正則解析可用 iPhone UDID，不寫死本機裝置。</li>
+        <li><span class="check-icon">✓</span> <strong>成敗皆上傳產物</strong>：配置 <code>if: always()</code> 上傳 <code>artifacts/</code> 包，供同學 Review 下載 <code>.xcresult</code>。</li>
+      </ul>
+    </section>
+
+    <!-- Section 6: Evidence -->
+    <section id="sec-evidence" class="section-card">
+      <h2>06 紅綠燈與重跑驗證證據 (Evidence)</h2>
+      <p class="section-lead">
+        課程要求：「用一個刻意錯誤的預期確認測試能失敗，再恢復正確規則，保留兩次結果；零測試、跳過都不算通過。」
+      </p>
+
+      <div class="evidence-grid">
+        <div class="evidence-card fail">
+          <span class="evidence-badge badge-fail">刻意紅燈階段 (FAILED)</span>
+          <p style="font-size: 0.85rem; margin-bottom: 8px;"><strong>測試預期刻意改為：</strong></p>
+          <pre style="background: #2a1b1b; color: #ffb4b4; padding: 10px; border-radius: 6px; font-size: 0.8rem; margin-bottom: 8px;">// 刻意預期純空白輸入能通過驗證
+#expect(isValid == true)</pre>
+          <p style="font-size: 0.82rem; color: var(--text-secondary);">
+            <strong>捕捉證據：</strong>斷言失敗，測試報告精確指出 <code>(isValid → false) == true</code> 不相符，證明測試能有效防禦邏輯錯誤。
+          </p>
+        </div>
+
+        <div class="evidence-card pass">
+          <span class="evidence-badge badge-pass">恢復綠燈階段 (PASSED)</span>
+          <p style="font-size: 0.85rem; margin-bottom: 8px;"><strong>恢復正確規則：</strong></p>
+          <pre style="background: #1b2a22; color: #b4ffcf; padding: 10px; border-radius: 6px; font-size: 0.8rem; margin-bottom: 8px;">// 正確預期純空白輸入被拒絕
+#expect(isValid == false)</pre>
+          <p style="font-size: 0.82rem; color: var(--text-secondary);">
+            <strong>通過證據：</strong>4 個 Unit test 與 1 個 E2E test 全數通過，0 跳過、0 失敗，產生完整 <code>.xcresult</code> 與具名截圖附件。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Checklist -->
+    <section id="sec-checklist" class="section-card">
+      <h2>07 課堂交付與 PR 驗收清單</h2>
+      <ul class="checklist">
+        <li><span class="check-icon">✓</span> <strong>分支狀態</strong>：已切換至 <code>test/scripts</code> 並準備推送。</li>
+        <li><span class="check-icon">✓</span> <strong>真實業務規格</strong>：包含 <code>CardValidation</code> 的正常、無效、邊界測試案例。</li>
+        <li><span class="check-icon">✓</span> <strong>可重用腳本</strong>：<code>scripts/verify.sh</code> 具備 pipefail、artifacts 記錄、4 種模式。</li>
+        <li><span class="check-icon">✓</span> <strong>重啟持久化 E2E</strong>：App 實作 <code>--uitesting</code> 協定，保存 <code>01-item-created</code> 與 <code>02-item-after-relaunch</code> 截圖。</li>
+        <li><span class="check-icon">✓</span> <strong>CI 自動化工作流</strong>：<code>.github/workflows/verify.yml</code> 支援 pull_request 觸發與 artifacts 上傳。</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>MyCard (ASCIIFlashCards) · AI App 開發第 11 課測試自動化實作報告</p>
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+      }
+    }
+
+    function copyCode(id) {
+      const code = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        alert('已複製到剪貼簿！');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+name: Verify Build & Tests
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build & Automated Tests
+    runs-on: macos-14
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    env:
+      APP_CONTAINER: "ASCIIFlashCards/ASCIIFlashCards.xcodeproj"
+      SCHEME: "ASCIIFlashCards"
+      UNIT_TARGET: "ASCIIFlashCardsTests"
+      UI_TARGET: "ASCIIFlashCardsUITests"
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 15.4
+        run: |
+          if [ -d "/Applications/Xcode_15.4.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_15.4.app
+          elif [ -d "/Applications/Xcode_16.0.app" ]; then
+            sudo xcode-select -s /Applications/Xcode_16.0.app
+          fi
+          xcodebuild -version
+
+      - name: Resolve Compatible Simulator UDID
+        run: |
+          # 從 runner 當次可用的 Simulator 中動態選取符合需求的 iPhone 裝置，不寫死本機 UDID
+          DEVICE_LINE=$(xcrun simctl list devices available | grep -E "iPhone" | head -n 1)
+          SIM_UDID=$(echo "$DEVICE_LINE" | grep -oE "[0-9A-F-]{36}")
+          if [ -z "$SIM_UDID" ]; then
+            echo "Error: No compatible iPhone Simulator found on runner" >&2
+            exit 1
+          fi
+          echo "Selected Simulator: $DEVICE_LINE"
+          echo "SIMULATOR_UDID=$SIM_UDID" >> $GITHUB_ENV
+
+      - name: Make Scripts Executable
+        run: chmod +x scripts/verify.sh
+
+      - name: Execute Full Verification (Build -> Unit -> E2E)
+        run: bash scripts/verify.sh all
+
+      - name: Upload Test Artifacts (.xcresult, logs, context)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-artifacts-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: warn

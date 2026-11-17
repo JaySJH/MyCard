@@ -89,3 +89,7 @@ iOSInjectionProject/
 *.xcuserstate
 
 # End of https://www.toptal.com/developers/gitignore/api/swift
+
+# Test Verification Artifacts (Course Lesson 11)
+artifacts/
+

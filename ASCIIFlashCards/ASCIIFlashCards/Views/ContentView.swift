@@ -51,7 +51,7 @@ struct ContentView: View {
                 Haptics.selection()
             }
             .onAppear {
-                if CommandLine.arguments.contains("-UITest_Empty") {
+                if CommandLine.arguments.contains("--uitesting") || CommandLine.arguments.contains("-UITest_Empty") {
                     selectedTab = 1
                 } else if CommandLine.arguments.contains("-UITest_StudyFront") || CommandLine.arguments.contains("-UITest_StudyFinished") || CommandLine.arguments.contains("-UITest_SettingsToggle") {
                     testSheet = .study

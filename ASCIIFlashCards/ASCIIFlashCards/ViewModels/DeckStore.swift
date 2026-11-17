@@ -42,7 +42,11 @@ class DeckStore: ObservableObject {
     private let migrationKey = "ascii_flashcards_migrated_to_swiftdata"
     private let hasSeededKey = "ascii_flashcards_has_seeded_initial_data"
 
-    init(modelContainer: ModelContainer? = nil) {
+    init(
+        modelContainer: ModelContainer? = nil,
+        isUITesting: Bool = false,
+        isFixtureEmpty: Bool = false
+    ) {
         if let container = modelContainer {
             self.modelContainer = container
         } else {
@@ -59,16 +63,38 @@ class DeckStore: ObservableObject {
             }
         }
 
-        migrateLegacyDataIfNeeded()
-        fetchDecks()
-        fetchStats()
+        if isUITesting && isFixtureEmpty {
+            clearAllDataForUITest()
+            self.decks = []
+            self.studyStats = StudyStats()
+        } else {
+            migrateLegacyDataIfNeeded()
+            fetchDecks()
+            fetchStats()
 
-        let hasSeeded = UserDefaults.standard.bool(forKey: hasSeededKey)
-        if decks.isEmpty && !hasSeeded {
-            seedInitialData()
-        } else if !decks.isEmpty && !hasSeeded {
-            UserDefaults.standard.set(true, forKey: hasSeededKey)
+            let hasSeeded = UserDefaults.standard.bool(forKey: hasSeededKey)
+            if decks.isEmpty && !hasSeeded && !isUITesting {
+                seedInitialData()
+            } else if !decks.isEmpty && !hasSeeded && !isUITesting {
+                UserDefaults.standard.set(true, forKey: hasSeededKey)
+            }
         }
+    }
+
+    private func clearAllDataForUITest() {
+        let descriptor = FetchDescriptor<Deck>()
+        if let existingDecks = try? modelContext.fetch(descriptor) {
+            for deck in existingDecks {
+                modelContext.delete(deck)
+            }
+        }
+        let cardDescriptor = FetchDescriptor<FlashCard>()
+        if let existingCards = try? modelContext.fetch(cardDescriptor) {
+            for card in existingCards {
+                modelContext.delete(card)
+            }
+        }
+        try? modelContext.save()
     }
 
     // MARK: - Migration & Seeding

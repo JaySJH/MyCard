@@ -209,6 +209,7 @@ struct DeckListView: View {
                 .background(Color.mujiTextPrimary)
                 .clipShape(Capsule())
             }
+            .accessibilityIdentifier("deck.add")
             .buttonStyle(MujiPressableButtonStyle())
             .touchTarget()
         }
@@ -273,6 +274,7 @@ struct DeckListView: View {
                         .background(Color.mujiTextPrimary)
                         .clipShape(Capsule())
                 }
+                .accessibilityIdentifier("deck.add")
 
                 if store.decks.isEmpty {
                     Button {

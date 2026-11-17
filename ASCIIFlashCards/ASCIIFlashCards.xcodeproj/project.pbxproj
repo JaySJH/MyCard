@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		UI001 /* DeckPersistenceE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = UIB001 /* DeckPersistenceE2ETests.swift */; };
+		A013 /* CardValidation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B013 /* CardValidation.swift */; };
+		T001 /* CardValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TB001 /* CardValidationTests.swift */; };
 		A001 /* ASCIIFlashCardsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B001 /* ASCIIFlashCardsApp.swift */; };
 		A002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B002 /* ContentView.swift */; };
 		A003 /* FlashCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B003 /* FlashCard.swift */; };
@@ -22,6 +25,11 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		UIB001 /* DeckPersistenceE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DeckPersistenceE2ETests.swift; path = ASCIIFlashCardsUITests/DeckPersistenceE2ETests.swift; sourceTree = SOURCE_ROOT; };
+		UIPROD /* ASCIIFlashCardsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ASCIIFlashCardsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B013 /* CardValidation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CardValidation.swift; path = ASCIIFlashCards/Models/CardValidation.swift; sourceTree = SOURCE_ROOT; };
+		TB001 /* CardValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CardValidationTests.swift; path = ASCIIFlashCardsTests/CardValidationTests.swift; sourceTree = SOURCE_ROOT; };
+		TESTPROD /* ASCIIFlashCardsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ASCIIFlashCardsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B001 /* ASCIIFlashCardsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ASCIIFlashCardsApp.swift; path = ASCIIFlashCards/ASCIIFlashCardsApp.swift; sourceTree = SOURCE_ROOT; };
 		B002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = ASCIIFlashCards/Views/ContentView.swift; sourceTree = SOURCE_ROOT; };
 		B003 /* FlashCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FlashCard.swift; path = ASCIIFlashCards/Models/FlashCard.swift; sourceTree = SOURCE_ROOT; };
@@ -38,8 +46,52 @@
 		PROD /* ASCIIFlashCards.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ASCIIFlashCards.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXContainerItemProxy section */
+		PROXY_APP /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PROJECT /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = TARGET;
+			remoteInfo = ASCIIFlashCards;
+		};
+		PROXY_UI /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PROJECT /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = TARGET;
+			remoteInfo = ASCIIFlashCards;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		DEP_APP /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = TARGET /* ASCIIFlashCards */;
+			targetProxy = PROXY_APP /* PBXContainerItemProxy */;
+		};
+		DEP_UI /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = TARGET /* ASCIIFlashCards */;
+			targetProxy = PROXY_UI /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		FB01 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		TEST_FB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		UI_FB /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -66,6 +118,7 @@
 			isa = PBXGroup;
 			children = (
 				B003 /* FlashCard.swift */,
+				B013 /* CardValidation.swift */,
 			);
 			name = Models;
 			sourceTree = "<group>";
@@ -74,6 +127,8 @@
 			isa = PBXGroup;
 			children = (
 				PROD /* ASCIIFlashCards.app */,
+				TESTPROD /* ASCIIFlashCardsTests.xctest */,
+				UIPROD /* ASCIIFlashCardsUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -117,6 +172,22 @@
 			name = ViewModels;
 			sourceTree = "<group>";
 		};
+		TESTGRP /* ASCIIFlashCardsTests */ = {
+			isa = PBXGroup;
+			children = (
+				TB001 /* CardValidationTests.swift */,
+			);
+			name = ASCIIFlashCardsTests;
+			sourceTree = "<group>";
+		};
+		UIGRP /* ASCIIFlashCardsUITests */ = {
+			isa = PBXGroup;
+			children = (
+				UIB001 /* DeckPersistenceE2ETests.swift */,
+			);
+			name = ASCIIFlashCardsUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -136,6 +207,42 @@
 			productName = ASCIIFlashCards;
 			productReference = PROD /* ASCIIFlashCards.app */;
 			productType = "com.apple.product-type.application";
+		};
+		TEST_TARGET /* ASCIIFlashCardsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = TEST_CFGLIST /* Build configuration list for PBXNativeTarget "ASCIIFlashCardsTests" */;
+			buildPhases = (
+				TEST_SRCPHASE /* Sources */,
+				TEST_FB /* Frameworks */,
+				TEST_RESPHASE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DEP_APP /* PBXTargetDependency */,
+			);
+			name = ASCIIFlashCardsTests;
+			productName = ASCIIFlashCardsTests;
+			productReference = TESTPROD /* ASCIIFlashCardsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		UI_TARGET /* ASCIIFlashCardsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = UI_CFGLIST /* Build configuration list for PBXNativeTarget "ASCIIFlashCardsUITests" */;
+			buildPhases = (
+				UI_SRCPHASE /* Sources */,
+				UI_FB /* Frameworks */,
+				UI_RESPHASE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DEP_UI /* PBXTargetDependency */,
+			);
+			name = ASCIIFlashCardsUITests;
+			productName = ASCIIFlashCardsUITests;
+			productReference = UIPROD /* ASCIIFlashCardsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -179,6 +286,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		TEST_RESPHASE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		UI_RESPHASE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -189,6 +310,7 @@
 				A001 /* ASCIIFlashCardsApp.swift in Sources */,
 				A002 /* ContentView.swift in Sources */,
 				A003 /* FlashCard.swift in Sources */,
+				A013 /* CardValidation.swift in Sources */,
 				A004 /* DeckStore.swift in Sources */,
 				A005 /* ASCIIHelpers.swift in Sources */,
 				A006 /* HomeView.swift in Sources */,
@@ -197,6 +319,22 @@
 				A009 /* StudyView.swift in Sources */,
 				A010 /* AddCardView.swift in Sources */,
 				A011 /* StatsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		TEST_SRCPHASE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				T001 /* CardValidationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		UI_SRCPHASE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				UI001 /* DeckPersistenceE2ETests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -361,6 +499,82 @@
 			};
 			name = Release;
 		};
+		TEST_DEBUG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.ascii.flashcards.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ASCIIFlashCards.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ASCIIFlashCards";
+			};
+			name = Debug;
+		};
+		TEST_RELEASE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.ascii.flashcards.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ASCIIFlashCards.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ASCIIFlashCards";
+			};
+			name = Release;
+		};
+		UI_DEBUG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.ascii.flashcards.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = ASCIIFlashCards;
+				USES_XCTRUNNER = YES;
+			};
+			name = Debug;
+		};
+		UI_RELEASE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.ascii.flashcards.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = ASCIIFlashCards;
+				USES_XCTRUNNER = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -378,6 +592,24 @@
 			buildConfigurations = (
 				DEBUG_PROJ /* Debug */,
 				RELEASE_PROJ /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		TEST_CFGLIST /* Build configuration list for PBXNativeTarget "ASCIIFlashCardsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				TEST_DEBUG /* Debug */,
+				TEST_RELEASE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		UI_CFGLIST /* Build configuration list for PBXNativeTarget "ASCIIFlashCardsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				UI_DEBUG /* Debug */,
+				UI_RELEASE /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
