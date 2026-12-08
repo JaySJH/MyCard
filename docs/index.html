@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyCard — 專題展示網站與期末工作報告｜AI App 開發</title>
+  <meta name="description" content="MyCard 以無印和紙極簡風格打造的 iOS 單字卡學習 App：產品介紹、實機截圖、Press Kit，以及從構想到實作的完整學期工作報告與 AI 協作驗證紀錄。">
+  <link rel="icon" type="image/png" href="assets/icon_1024.png">
+  <style>
+    :root {
+      /* MUJI Washi Light Palette (Synced with ASCIIHelpers.swift) */
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-2: #EFECE6;
+      --border: #E5E0D8;
+      --text-primary: #2D2B29;
+      --text-secondary: #7D7971;
+      --text-muted: #AEAAA0;
+      --btn-text: #FFFFFF;
+      --crimson: #8C292E;
+      --sage: #667D61;
+      --ochre: #BD8A52;
+      --slate: #546B7D;
+      --charcoal: #4F4C49;
+      --shadow-sm: 0 2px 10px rgba(45, 43, 41, 0.04);
+      --shadow-md: 0 8px 28px rgba(45, 43, 41, 0.07);
+      --shadow-lg: 0 18px 48px rgba(45, 43, 41, 0.12);
+      --header-bg: rgba(247, 245, 240, 0.88);
+      --code-bg: #232220;
+      --code-text: #F2EFE9;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1C1B1A;
+      --surface: #262524;
+      --surface-2: #32302E;
+      --border: #3C3937;
+      --text-primary: #F5F3EF;
+      --text-secondary: #B8B4AF;
+      --text-muted: #8C8882;
+      --btn-text: #1C1B1A;
+      --crimson: #C95B60;
+      --sage: #86A380;
+      --ochre: #D9A66C;
+      --slate: #7E9BB2;
+      --charcoal: #A39E99;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5);
+      --header-bg: rgba(28, 27, 26, 0.88);
+      --code-bg: #141312;
+      --code-text: #EAE6DF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* Sticky Header & Presentation Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand-ver {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+    }
+
+    .nav-scroll {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .nav-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      margin: 0 6px;
+      flex-shrink: 0;
+    }
+    .nav-group-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 0 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-primary);
+      background: var(--surface-2);
+    }
+    .nav-link.active {
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .icon-btn:hover { background: var(--surface-2); transform: translateY(-1px); }
+
+    /* Layout Helpers */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section.block {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section.block:last-of-type { border-bottom: none; }
+
+    .part-banner {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .part-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .part-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--crimson);
+      text-transform: uppercase;
+    }
+    .part-pill.report { color: var(--slate); }
+    .part-note {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .sec-head {
+      margin-bottom: 36px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+    .eyebrow.sage { color: var(--sage); }
+    .eyebrow.slate { color: var(--slate); }
+    .eyebrow.ochre { color: var(--ochre); }
+    .sec-head h2 {
+      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .sec-lead {
+      max-width: 680px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-top: 10px;
+    }
+
+    /* MUJI Paper Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-app-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .hero-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 17px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 300;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .hero h1 strong { font-weight: 600; }
+    .hero-copy {
+      color: var(--text-secondary);
+      font-size: 1.03rem;
+      margin-bottom: 26px;
+      max-width: 580px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--btn-text);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+    .btn-crimson {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-val {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .metric-lbl {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* Phone Mockup Frame */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .phone-frame {
+      width: 280px;
+      background: #1B1A19;
+      padding: 10px;
+      border-radius: 42px;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid rgba(255,255,255,0.12);
+    }
+    .phone-screen {
+      border-radius: 33px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .phone-caption {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .feature-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+    }
+    .feature-badge.crimson { background: rgba(140,41,46,0.11); color: var(--crimson); }
+    .feature-badge.sage { background: rgba(102,125,97,0.13); color: var(--sage); }
+    .feature-badge.ochre { background: rgba(189,138,82,0.14); color: var(--ochre); }
+    .feature-badge.slate { background: rgba(84,107,125,0.13); color: var(--slate); }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 600; }
+    .feature-card p { font-size: 0.88rem; color: var(--text-secondary); }
+
+    /* Screenshots Gallery */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill-btn.active {
+      background: var(--text-primary);
+      color: var(--btn-text);
+      border-color: var(--text-primary);
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .shot-thumb {
+      background: var(--surface-2);
+      padding: 14px 18px 0;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .shot-thumb img {
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      object-position: top;
+      width: 100%;
+    }
+    .shot-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--surface);
+      color: var(--crimson);
+      border: 1px solid var(--border);
+    }
+    .shot-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .shot-body h4 { font-size: 0.9rem; font-weight: 600; }
+    .shot-body p { font-size: 0.78rem; color: var(--text-secondary); flex: 1; }
+    .shot-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+    }
+    .shot-actions a, .shot-actions button {
+      background: none;
+      border: none;
+      color: var(--slate);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .shot-actions a:hover, .shot-actions button:hover { text-decoration: underline; }
+
+    /* Press Kit */
+    .press-icon-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .press-icon-img {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .copy-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-top: 10px;
+      position: relative;
+    }
+    .copy-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .copy-box-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--surface-2); }
+    .copy-text {
+      font-size: 0.86rem;
+      color: var(--text-primary);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease;
+    }
+    .swatch:hover { transform: translateY(-2px); }
+    .swatch-color { height: 48px; width: 100%; }
+    .swatch-info { padding: 8px 10px; }
+    .swatch-name { font-size: 0.78rem; font-weight: 600; display: block; color: var(--text-primary); }
+    .swatch-hex { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 3px solid var(--bg);
+    }
+    .tl-item.sage::before { background: var(--sage); }
+    .tl-item.slate::before { background: var(--slate); }
+    .tl-item.ochre::before { background: var(--ochre); }
+    .tl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
+    }
+    .tl-date {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .code-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text-primary);
+    }
+    .tl-item h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .tl-item p { font-size: 0.87rem; color: var(--text-secondary); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      background: var(--surface-2);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      min-width: 680px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Tabs for Evidence */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .ev-box {
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .ev-box.red { border-left: 4px solid var(--crimson); }
+    .ev-box.green { border-left: 4px solid var(--sage); }
+    .ev-status {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .ev-status.fail { background: rgba(140,41,46,0.12); color: var(--crimson); }
+    .ev-status.pass { background: rgba(102,125,97,0.15); color: var(--sage); }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .clean-list li {
+      padding-left: 18px;
+      position: relative;
+    }
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--crimson);
+      font-weight: 700;
+    }
+    .clean-list.sage li::before { color: var(--sage); content: "✓"; font-size: 0.8rem; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(20, 19, 18, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 440px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      color: #F5F3EF;
+    }
+    .lightbox-inner img {
+      max-height: 76vh;
+      width: auto;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-primary);
+      color: var(--btn-text);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      padding: 40px 0 60px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .evidence-split {
+        grid-template-columns: 1fr;
+      }
+      .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+      .nav-group-tag, .nav-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/icon_1024.png" alt="MyCard App Icon" class="brand-icon">
+        <span class="brand-title">MyCard</span>
+        <span class="brand-ver">v1.2</span>
+      </a>
+
+      <nav class="nav-scroll" aria-label="報告導覽">
+        <span class="nav-group-tag">對外展示</span>
+        <a class="nav-link" href="#overview">簡介</a>
+        <a class="nav-link" href="#features">核心功能</a>
+        <a class="nav-link" href="#screenshots">實機截圖</a>
+        <a class="nav-link" href="#presskit">Press Kit</a>
+        <span class="nav-divider"></span>
+        <span class="nav-group-tag">工作報告</span>
+        <a class="nav-link" href="#journey">構想到實作</a>
+        <a class="nav-link" href="#architecture">架構與規格</a>
+        <a class="nav-link" href="#ui-structure">UI 結構</a>
+        <a class="nav-link" href="#ai-verification">AI 協作與驗證</a>
+        <a class="nav-link" href="#reflection">成果與反思</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切換深淺色模式">
+          <span id="themeIcon">◐</span>
+          <span id="themeLabel">深色</span>
+        </button>
+        <a class="icon-btn" href="https://github.com/JaySJH/MyCard" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PART A Banner -->
+  <div class="part-banner" id="top">
+    <div class="wrap part-banner-inner">
+      <span class="part-pill">PART A · 對外產品展示（產品介紹 × 實機截圖 × Press Kit）</span>
+      <span class="part-note">AI App 開發第 16 週期末報告主網站 · 作者：JaySJH</span>
+    </div>
+  </div>
+
+  <!-- 1. Hero & Overview -->
+  <section class="hero" id="overview">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-app-row">
+          <img src="assets/icon_1024.png" alt="MyCard 圖示" class="hero-icon">
+          <div>
+            <p class="eyebrow" style="margin-bottom:2px;">iOS 17+ Native Flashcards App</p>
+            <p style="font-size:0.9rem;color:var(--text-secondary);">以和紙極簡美學，讓背單字回歸專注與記憶本質</p>
+          </div>
+        </div>
+
+        <h1>溫潤紙質手感，<br><strong>專為長期記憶打造的單字卡。</strong></h1>
+        <p class="hero-copy">
+          <strong>MyCard</strong> 是一款針對多益、托福、JLPT 等語言檢定學習者打造的離線 iOS 單字卡 App。
+          告別廣告干擾、複雜設定與刺眼配色，結合 <strong>3D 紙質翻卡</strong>、<strong>離線多語系自動語音發音</strong>與
+          <strong>SRS 記憶曲線排程</strong>，讓每一次複習都安靜、流暢、有效率。
+        </p>
+
+        <div class="cta-row">
+          <a href="#screenshots" class="btn btn-primary">瀏覽實機截圖 ↓</a>
+          <a href="#presskit" class="btn btn-secondary">下載 Press Kit 素材</a>
+          <a href="#journey" class="btn btn-secondary">前往學期工作報告 →</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">0 套件</div>
+            <div class="metric-lbl">100% Apple 原生框架</div>
+          </div>
+          <div>
+            <div class="metric-val">3 種模式</div>
+            <div class="metric-lbl">標準 · 反向 · 聽力</div>
+          </div>
+          <div>
+            <div class="metric-val">100% 離線</div>
+            <div class="metric-lbl">SwiftData + 自動 TTS</div>
+          </div>
+          <div>
+            <div class="metric-val">11 / 11</div>
+            <div class="metric-lbl">XCTest 綠燈驗證</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="assets/screenshots/07-v12-home-srs.png" alt="MyCard v1.2 首頁實機畫面">
+            </div>
+          </div>
+          <p class="phone-caption">iOS Simulator 實機畫面 · v1.2 首頁與 SRS 今日到期複習</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Core Features -->
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">01 / Feature Showcase</p>
+          <h2>核心功能介紹</h2>
+          <p class="sec-lead">針對「建卡繁瑣、複習缺乏彈性、沒有發音輔助、容易半途而廢」四大痛點，打造完整且零干擾的學習閉環。</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card feature-card">
+          <span class="feature-badge crimson">主動回想核心</span>
+          <h3>真實 3D 翻卡與滑動評分</h3>
+          <p>採用 <code>Animatable</code> 90° 中點精準換面動畫，搭配翻面後左右滑動手勢（右滑已記住、左滑還不熟）與觸覺回饋，並具備「上一步（Undo）」反悔機制與例句挖空不劇透提示。</p>
+        </article>
+
+        <article class="card feature-card">
+          <span class="feature-badge sage">v1.2 升級</span>
+          <h3>SRS 記憶曲線到期排程</h3>
+          <p>依據熟練度 Lv.0–Lv.5 自動計算下次建議複習間隔（1 / 3 / 7 / 14 / 30 天）；首頁自動依各單字庫分本列出「今日到期複習」張數，避免跨語系與主題混雜，同時保留右上角「全部一起」跨庫複習入口。</p>
+        </article>
+
+        <article class="card feature-card">
+          <span class="feature-badge slate">多元刺激</span>
+          <h3>標準 · 反向 · 聽力三模式</h3>
+          <p>支援「看單字想釋義」、「看釋義回想單字（反向測驗）」與「純聽發音辨識單字（聽力模式）」，並提供「今日到期 / 待加強 / 全部」範圍切換與錯題重練。</p>
+        </article>
+
+        <article class="card feature-card">
+          <span class="feature-badge ochre">完全離線</span>
+          <h3>智慧多語系自動發音引擎</h3>
+          <p>結合 <code>NaturalLanguage</code> 與字元集規則，自動識別英、日、韓、中與歐語；針對「経験」「笑顔」等純漢字日文單字，自動透過例句假名上下文正確以日語朗讀，並支援 0.75x 慢速語速。</p>
+        </article>
+
+        <article class="card feature-card">
+          <span class="feature-badge">高效整理</span>
+          <h3>跨庫搜尋直達與連續建卡</h3>
+          <p>單字庫總覽支援跨庫搜尋單字與釋義，點擊搜尋結果直接捲動並展開該卡片；新增單字支援「儲存並繼續新增下一張」、多行例句與中英文逗號自動去重標籤。</p>
+        </article>
+
+        <article class="card feature-card">
+          <span class="feature-badge sage">長期激勵</span>
+          <h3>視覺化儀表板與有效連續天數</h3>
+          <p>互動式掌握度柱狀圖（Lv.0–Lv.5 輕點檢視佔比）、各字卡庫進度追蹤、學習成就徽章，以及會隨跨日中斷自動校正的「連續學習天數（Effective Streak）」。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Screenshots & Flow -->
+  <section class="block" id="screenshots">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">02 / Real Screenshots & Flow</p>
+          <h2>實機截圖與核心使用流程</h2>
+          <p class="sec-lead">以下皆為 iOS Simulator 實際執行擷取之原生無失真畫面（點擊任一截圖可放大檢視）。涵蓋 6 大關鍵狀態驗證與 v1.2 新功能實機畫面。</p>
+        </div>
+      </div>
+
+      <div class="filter-pills" role="tablist" aria-label="截圖篩選">
+        <button class="pill-btn active" data-shot-filter="all" type="button">全部畫面 (10)</button>
+        <button class="pill-btn" data-shot-filter="v12" type="button">v1.2 新功能亮點 (4)</button>
+        <button class="pill-btn" data-shot-filter="core" type="button">六大關鍵狀態驗證 (6)</button>
+      </div>
+
+      <div class="shot-grid" id="shotGrid">
+        <!-- v1.2 Highlights -->
+        <article class="shot-card" data-category="v12">
+          <div class="shot-thumb" onclick="openLightbox('assets/screenshots/07-v12-home-srs.png', 'v1.2 首頁 — SRS 分單字庫今日到期複習', '頂部顯示有效連續學習 3 天與總掌握率；今日到期卡片依各單字庫分本列出到期張數，並於右上角保留「全部一起」跨庫複習入口。')">
+            <span class="shot-tag">v1.2</span>
+            <img src="assets/screenshots/07-v12-home-srs.png" alt="v1.2 首頁 SRS 今日到期複習">
+          </div>
+          <div class="shot-body">
+            <h4>首頁 · 今日到期複習 (SRS)</h4>
+            <p>依單字庫分本列出到期張數，點擊直達該本複習或點「全部一起」。</p>
+            <div class="shot-actions">
+              <button type="button" onclick="openLightbox('assets/screenshots/07-v12-home-srs.png', 'v1.2 首頁 — SRS 分單字庫今日到期複習', '頂部顯示有效連續學習 3 天與總掌握率；今日到期卡片依各單字庫分本列出到期張數，並於右上角保留「全部一起」跨庫複習入口。')">放大檢視</button>
+              <a href="assets/screenshots/07-v12-home-srs.png" download="MyCard-07-home-srs.png">下載 PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" data-category="v12">
+          <div class="shot-thumb" onclick="openLightbox('assets/screenshots/08-v12-study-listening.png', 'v1.2 聽力練習模式', '隱藏單字拼字並自動朗讀，搭配大面積發音按鈕、0.75x 慢速切換與今日到期範圍篩選。')">
+            <span class="shot-tag">v1.2</span>
+            <img src="assets/screenshots/08-v12-study-listening.png" alt="v1.2 聽力練習模式">
+          </div>
+          <div class="shot-body">
+            <h4>聽力模式 · 聽音辨字</h4>
+            <p>隱藏拼字、強化聽覺回想，支援 0.75x 慢速語速切換。</p>
+            <div class="shot-actions">
+              <button type="button" onclick="openLightbox('assets/screenshots/08-v12-study-listening.png', 'v1.2 聽力練習模式', '隱藏單字拼字並自動朗讀，搭配大面積發音按鈕、0.75x 慢速切換與今日到期範圍篩選。')">放大檢視</button>
+              <a href="assets/screenshots/08-v12-study-listening.png" download="MyCard-08-listening.png">下載 PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" data-category="v12">
+          <div class="shot-thumb" onclick="openLightbox('assets/screenshots/09-v12-study-reverse.png', 'v1.2 反向測驗模式', '以釋義作為正面題目訓練主動拼字回想，支援點擊燈泡取得字首與字數不劇透提示。')">
+            <span class="shot-tag">v1.2</span>
+            <img src="assets/screenshots/09-v12-study-reverse.png" alt="v1.2 反向測驗模式">
+          </div>
+          <div class="shot-body">
+            <h4>反向測驗 · 看釋義想單字</h4>
+            <p>反轉題面強化拼寫記憶，搭配字首線索智慧提示。</p>
+            <div class="shot-actions">
+              <button type="button" onclick="openLightbox('assets/screenshots/09-v12-study-reverse.png', 'v1.2 反向測驗模式', '以釋義作為正面題目訓練主動拼字回想，支援點擊燈泡取得字首與字數不劇透提示。')">放大檢視</button>
+              <a href="assets/screenshots/09-v12-study-reverse.png" download="MyCard-09-reverse.png">下載 PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" data-category="v12">
+          <div class="shot-thumb" onclick="openLightbox('assets/screenshots/10-v12-stats.png', 'v1.2 學習統計儀表板', '包含總覽數據、正確率、可點擊檢視詳細佔比的 Lv.0~Lv.5 掌握度柱狀圖與字卡庫進度。')">
+            <span class="shot-tag">v1.2</span>
+            <img src="assets/screenshots/10-v12-stats.png" alt="v1.2 學習統計儀表板">
+          </div>
+          <div class="shot-body">
+            <h4>學習統計 · 掌握度分佈圖</h4>
+            <p>Lv.0–Lv.5 互動柱狀圖、正確率與連續學習天數追蹤。</p>
+            <div class="shot-actions">
+              <button type="button" onclick="openLightbox('assets/screenshots/10-v12-stats.png', 'v1.2 學習統計儀表板', '包含總覽數據、正確率、可點擊檢視詳細佔比的 Lv.0~Lv.5 掌握度柱狀圖與字卡庫進度。')">放大檢視</button>
+              <a href="assets/screenshots/10-v12-stats.png" download="MyCard-10-stats.png">下載 PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 Core States from PR #2 -->
+        <article class="shot-card" data-category="core">
+          <div class="shot-thumb" onclick="openLightbox('assets/screenshots/01-empty.png', '狀態 01：空白狀態（無單字庫）', '刪空所有字卡庫時不再強制塞回範例資料，改以優雅紙匣提示並提供「建立單字庫」與「載入範例字卡庫」引導。')">
+            <span class="shot-tag">狀態 01</span>
+            <img src="assets/screenshots/01-empty.png" alt="狀態 01 空白狀態">
+          </div>
+          <div class="shot-body">
+            <h4>空白狀態引導</h4>
+            <p>無字卡庫時提供建立入口與一鍵載入範例資料。</p>
+            <div class="shot-actions">
+              <button type="button" onclick="openLightbox('assets/screenshots/01-empty.png', '狀態 01：空白狀態（無單字庫）', '刪空所有字卡庫時不再強制塞回範例資料，改以優雅紙匣提示並提供「建立單字庫」與「載入範例字卡庫」引導。')">放大檢視</button>
+              <a href="assets/screenshots/01-empty.png" download="MyCard-01-empty.png">下載 PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" data-category="core">
+          <div class="shot-thumb" onclick="openLightbox('assets/screenshots/02-active-data.png', '狀態 02：有資料狀態（翻卡正面）', '標準模式正面呈現單字、詞性、難度徽章、5 顆熟練度圓點、離線發音按鈕與燈泡提示。')">
+            <span class="shot-tag">狀態 02</span>
+            <img src="assets/screenshots/02-active-data.png" alt="狀態 02 翻卡正面">
+          </div>
+          <div class="shot-body">
+            <h4>標準翻卡正面</h4>
+            <p>紙質單字卡搭配詞性、難度、發音與記憶提示。</p>
+            <div class="shot-actions">
+              <button type="button" onclick="openLightbox('assets/screenshots/02-active-data.png', '狀態 02：有資料狀態（翻卡正面）', '標準模式正面呈現單字、詞性、難度徽章、5 顆熟練度圓點、離線發音按鈕與燈泡提示。')">放大檢視</button>
+              <a href="assets/screenshots/02-active-data.png" download="MyCard-02-study-front.png">下載 PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" data-category="core">
+          <div class="shot-thumb" onclick="openLightbox('assets/screenshots/03-input-error.png', '狀態 03：表單輸入防呆驗證', '必填的單字或釋義為空（或純空白）時，自動停用「儲存並繼續」與「新增完成」按鈕，防止髒資料寫入。')">
+            <span class="shot-tag">狀態 03</span>
+            <img src="assets/screenshots/03-input-error.png" alt="狀態 03 表單輸入防呆">
+          </div>
+          <div class="shot-body">
+            <h4>表單防呆驗證</h4>
+            <p>必填欄位未填時停用送出按鈕，支援連續建卡與多行輸入。</p>
+            <div class="shot-actions">
+              <button type="button" onclick="openLightbox('assets/screenshots/03-input-error.png', '狀態 03：表單輸入防呆驗證', '必填的單字或釋義為空（或純空白）時，自動停用「儲存並繼續」與「新增完成」按鈕，防止髒資料寫入。')">放大檢視</button>
+              <a href="assets/screenshots/03-input-error.png" download="MyCard-03-form-validation.png">下載 PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" data-category="core">
+          <div class="shot-thumb" onclick="openLightbox('assets/screenshots/04-completed.png', '狀態 04：學習完成結算畫面', '呈現本次正確率進度條、已掌握與需再加強張數，並提供「只重練答錯的單字」快速入口。')">
+            <span class="shot-tag">狀態 04</span>
+            <img src="assets/screenshots/04-completed.png" alt="狀態 04 學習完成結算">
+          </div>
+          <div class="shot-body">
+            <h4>學習結算與錯題重練</h4>
+            <p>顯示正確率與加強清單，一鍵專攻答錯單字。</p>
+            <div class="shot-actions">
+              <button type="button" onclick="openLightbox('assets/screenshots/04-completed.png', '狀態 04：學習完成結算畫面', '呈現本次正確率進度條、已掌握與需再加強張數，並提供「只重練答錯的單字」快速入口。')">放大檢視</button>
+              <a href="assets/screenshots/04-completed.png" download="MyCard-04-completed.png">下載 PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" data-category="core">
+          <div class="shot-thumb" onclick="openLightbox('assets/screenshots/05-settings-toggle.png', '狀態 05：設定即時切換（自動發音與待加強）', '一鍵開啟進卡自動朗讀（持久化至 @AppStorage）並即時過濾為「待加強 (6)」單字集合。')">
+            <span class="shot-tag">狀態 05</span>
+            <img src="assets/screenshots/05-settings-toggle.png" alt="狀態 05 設定切換">
+          </div>
+          <div class="shot-body">
+            <h4>即時設定與範圍切換</h4>
+            <p>自動發音開關寫入 <code>@AppStorage</code>，範圍即時重算。</p>
+            <div class="shot-actions">
+              <button type="button" onclick="openLightbox('assets/screenshots/05-settings-toggle.png', '狀態 05：設定即時切換（自動發音與待加強）', '一鍵開啟進卡自動朗讀（持久化至 @AppStorage）並即時過濾為「待加強 (6)」單字集合。')">放大檢視</button>
+              <a href="assets/screenshots/05-settings-toggle.png" download="MyCard-05-settings-toggle.png">下載 PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shot-card" data-category="core">
+          <div class="shot-thumb" onclick="openLightbox('assets/screenshots/06-reopen.png', '狀態 06：冷啟動資料持久化', '完全終止 App 後重新開啟，SwiftData 完整保留複習紀錄、熟練度與連續學習天數。')">
+            <span class="shot-tag">狀態 06</span>
+            <img src="assets/screenshots/06-reopen.png" alt="狀態 06 重新開啟持久化">
+          </div>
+          <div class="shot-body">
+            <h4>冷啟動持久化驗證</h4>
+            <p>強制關閉重開後，進度、正確率與連續天數完整還原。</p>
+            <div class="shot-actions">
+              <button type="button" onclick="openLightbox('assets/screenshots/06-reopen.png', '狀態 06：冷啟動資料持久化', '完全終止 App 後重新開啟，SwiftData 完整保留複習紀錄、熟練度與連續學習天數。')">放大檢視</button>
+              <a href="assets/screenshots/06-reopen.png" download="MyCard-06-reopen.png">下載 PNG</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Press Kit -->
+  <section class="block" id="presskit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow ochre">03 / Press Kit</p>
+          <h2>媒體與宣傳素材包</h2>
+          <p class="sec-lead">整理 App 圖示、中英文標準簡介、品牌色彩規範與高解析實機截圖，方便評審、媒體或社群快速引用介紹。</p>
+        </div>
+        <a href="assets/MyCard-PressKit.zip" download="MyCard-PressKit.zip" class="btn btn-crimson">
+          ⬇ 下載完整 Press Kit (.zip · 含圖示與 10 張截圖)
+        </a>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <!-- App Icon + Fact Sheet -->
+        <div class="card">
+          <h3 style="font-size:1.05rem;margin-bottom:14px;">App 圖示與基本規格 (Fact Sheet)</h3>
+          <div class="press-icon-box" style="margin-bottom:18px;">
+            <img src="assets/icon_1024.png" alt="MyCard 1024x1024 App Icon" class="press-icon-img">
+            <div>
+              <p style="font-weight:600;font-size:0.95rem;">MyCard App Icon</p>
+              <p style="font-size:0.82rem;color:var(--text-secondary);margin:4px 0 12px;">1024 × 1024 px · PNG · 無圓角滿版和紙設計</p>
+              <a href="assets/icon_1024.png" download="MyCard-AppIcon-1024.png" class="btn btn-primary btn-sm">下載 1024px PNG</a>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>產品名稱</th><td>MyCard（原原型專案 <code>ASCIIFlashCards</code>，已正式更名）</td></tr>
+                <tr><th>開發者</th><td>JaySJH</td></tr>
+                <tr><th>最新版本</th><td>v1.2（2026 年 12 月）</td></tr>
+                <tr><th>支援平台</th><td>iOS 17.0+（iPhone）</td></tr>
+                <tr><th>技術棧</th><td>Swift 5.9 · SwiftUI · SwiftData · AVFoundation · NaturalLanguage</td></tr>
+                <tr><th>原始碼</th><td><a href="https://github.com/JaySJH/MyCard" target="_blank" rel="noopener noreferrer" style="color:var(--slate);">github.com/JaySJH/MyCard ↗</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Copyable Blurbs -->
+        <div class="card">
+          <h3 style="font-size:1.05rem;margin-bottom:6px;">官方產品簡介（一鍵複製）</h3>
+          <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:12px;">提供不同篇幅的中英文介紹文案，可直接用於報導、介紹頁或 App Store 摘要。</p>
+
+          <div class="copy-box">
+            <div class="copy-box-head">
+              <span class="copy-box-label">一句話短介（中文 · 48 字）</span>
+              <button class="copy-btn" type="button" onclick="copyText('blurbShort')">複製文案</button>
+            </div>
+            <p class="copy-text" id="blurbShort">MyCard 是一款無印和紙風格的離線 iOS 單字卡 App，結合 3D 翻卡、自動多語發音與 SRS 記憶曲線，讓背單字純粹高效。</p>
+          </div>
+
+          <div class="copy-box">
+            <div class="copy-box-head">
+              <span class="copy-box-label">標準介紹（中文 · 130 字）</span>
+              <button class="copy-btn" type="button" onclick="copyText('blurbStd')">複製文案</button>
+            </div>
+            <p class="copy-text" id="blurbStd">MyCard 以溫潤和紙美學去除背單字過程中的視覺噪音，採 100% Apple 原生技術（SwiftUI、SwiftData、AVFoundation 與 NaturalLanguage）打造。內建標準、反向測驗與聽力三種練習模式，支援英日韓中自動離線發音、例句挖空不劇透提示與間隔重複排程，陪伴學習者每天建立穩定的長期記憶習慣。</p>
+          </div>
+
+          <div class="copy-box">
+            <div class="copy-box-head">
+              <span class="copy-box-label">English Press Blurb</span>
+              <button class="copy-btn" type="button" onclick="copyText('blurbEn')">Copy</button>
+            </div>
+            <p class="copy-text" id="blurbEn">MyCard is a distraction-free, MUJI-inspired iOS flashcard app built purely with Apple native frameworks (SwiftUI, SwiftData, AVFoundation, NaturalLanguage). Featuring tactile 3D paper flips, offline multilingual auto-pronunciation, three study modes (Standard, Reverse, Listening), and spaced repetition scheduling, MyCard helps language learners turn daily review into a calm habit.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Palette -->
+      <div class="card">
+        <h3 style="font-size:1.05rem;">品牌設計色票（點擊色塊複製 Hex 色碼）</h3>
+        <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">取自和紙與日本傳統草木礦物色，於 App 內與本網站一致套用深淺色動態適配。</p>
+        <div class="swatch-grid">
+          <button class="swatch" type="button" onclick="copyRaw('#F7F5F0')">
+            <div class="swatch-color" style="background:#F7F5F0;border-bottom:1px solid #E5E0D8;"></div>
+            <div class="swatch-info"><span class="swatch-name">和紙暖米白</span><span class="swatch-hex">#F7F5F0</span></div>
+          </button>
+          <button class="swatch" type="button" onclick="copyRaw('#FFFFFF')">
+            <div class="swatch-color" style="background:#FFFFFF;border-bottom:1px solid #E5E0D8;"></div>
+            <div class="swatch-info"><span class="swatch-name">純白紙卡面</span><span class="swatch-hex">#FFFFFF</span></div>
+          </button>
+          <button class="swatch" type="button" onclick="copyRaw('#2D2B29')">
+            <div class="swatch-color" style="background:#2D2B29;"></div>
+            <div class="swatch-info"><span class="swatch-name">溫潤炭墨黑</span><span class="swatch-hex">#2D2B29</span></div>
+          </button>
+          <button class="swatch" type="button" onclick="copyRaw('#8C292E')">
+            <div class="swatch-color" style="background:#8C292E;"></div>
+            <div class="swatch-info"><span class="swatch-name">無印暗絳紅</span><span class="swatch-hex">#8C292E</span></div>
+          </button>
+          <button class="swatch" type="button" onclick="copyRaw('#667D61')">
+            <div class="swatch-color" style="background:#667D61;"></div>
+            <div class="swatch-info"><span class="swatch-name">若草鼠苔綠</span><span class="swatch-hex">#667D61</span></div>
+          </button>
+          <button class="swatch" type="button" onclick="copyRaw('#BD8A52')">
+            <div class="swatch-color" style="background:#BD8A52;"></div>
+            <div class="swatch-info"><span class="swatch-name">柴染芥子黃</span><span class="swatch-hex">#BD8A52</span></div>
+          </button>
+          <button class="swatch" type="button" onclick="copyRaw('#546B7D')">
+            <div class="swatch-color" style="background:#546B7D;"></div>
+            <div class="swatch-info"><span class="swatch-name">鐵紺藍灰</span><span class="swatch-hex">#546B7D</span></div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART B Banner -->
+  <div class="part-banner">
+    <div class="wrap part-banner-inner">
+      <span class="part-pill report">PART B · 對內學期工作報告（構想到實作 × 架構 × UI 結構 × AI 協作與驗證）</span>
+      <span class="part-note">對應課程四大評分面向：構想 10% · AI 協作 20% · 工程架構 30% · 成果掌握與驗證 40%</span>
+    </div>
+  </div>
+
+  <!-- 5. Concept to Implementation -->
+  <section class="block" id="journey">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow slate">04 / From Concept to Implementation</p>
+          <h2>從構想到實作：需求定義、演進歷程與範圍取捨</h2>
+          <p class="sec-lead">記錄專案如何從最初的終端機風格單字卡原型，歷經美學重構、資料庫升級、UX 痛點診斷、自動化測試，迭代成具備 SRS 與多模式練習的完整產品。</p>
+        </div>
+      </div>
+
+      <!-- Problem & Scope Cards -->
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="card">
+          <h3 style="font-size:1rem;margin-bottom:10px;">使用者問題與核心目標</h3>
+          <ul class="clean-list">
+            <li><strong>目標族群：</strong>準備多益、托福、JLPT 或日常累積多國語彙的自學者。</li>
+            <li><strong>現有痛點：</strong>市面單字 App 常過度遊戲化、充滿廣告彈窗、需要登入綁定帳號，或免費版限制單字量與發音次數。</li>
+            <li><strong>核心解法：</strong>打造「開 App 就能背」的離線工具——溫潤減壓視覺、快速建卡、零成本自動語音與記憶曲線排程。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem;margin-bottom:10px;">範圍控管與「刻意不做的事項」</h3>
+          <ul class="clean-list">
+            <li><strong>不做帳號註冊與雲端後端：</strong>優先確保零門檻啟動與 100% 離線可靠度，避免分散學期核心開發精力。</li>
+            <li><strong>不串接付費雲端 TTS API：</strong>改用 iOS 原生 <code>AVSpeechSynthesizer</code> + <code>NaturalLanguage</code>，免金鑰、無配額上限、零網路延遲。</li>
+            <li><strong>不引入第三方套件（SPM / CocoaPods）：</strong>維持純原生極簡依賴，提升 Xcode 編譯穩定度與長期維護性。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Chronological Timeline from Real Git History -->
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-meta">
+            <span class="tl-date">2026-09-22 → 10-06</span>
+            <span class="code-pill">commit 0e4751a · 5b3c603</span>
+            <span class="feature-badge">原型建立 & 風格定調</span>
+          </div>
+          <h3>從 ASCII 終端機原型轉型 MUJI 和紙風格</h3>
+          <p>完成首版可執行 iOS 原型（首頁、字卡庫、詳情、翻卡、表單、統計 6 大畫面）；經由設計檢視後從高對比終端機風重構為低疲勞感的 MUJI 和紙暖米白視覺系統。</p>
+        </div>
+
+        <div class="tl-item slate">
+          <div class="tl-meta">
+            <span class="tl-date">2026-10-13</span>
+            <span class="code-pill">commit d8a2886</span>
+            <span class="feature-badge slate">架構升級</span>
+          </div>
+          <h3>持久化引擎由 UserDefaults 遷移至 SwiftData + Apple HIG 優化</h3>
+          <p>將資料層改寫為 SwiftData <code>@Model</code>（<code>Deck</code>、<code>FlashCard</code>、<code>StudyStatsRecord</code>），並保留舊版 JSON 自動遷移機制；同步加入觸覺回饋、44pt 觸控規範與互動式掌握度柱狀圖。</p>
+        </div>
+
+        <div class="tl-item ochre">
+          <div class="tl-meta">
+            <span class="tl-date">2026-10-20</span>
+            <span class="code-pill">commit 32a9213 · version_recap_1.1.md</span>
+            <span class="feature-badge ochre">v1.1 UX 全面升級</span>
+          </div>
+          <h3>客觀診斷 5 大 UX 痛點，導入離線自動發音與容錯機制</h3>
+          <p>實作 <code>SpeechManager</code>（含純漢字日文上下文偵測）、上一步 Undo、例句挖空不劇透提示、連續建卡、跨庫搜尋、4 種排序與標籤過濾、刪除二次確認與深色模式高對比修復。</p>
+        </div>
+
+        <div class="tl-item sage">
+          <div class="tl-meta">
+            <span class="tl-date">2026-11-10</span>
+            <span class="code-pill">PR #1 (docs-user-flow-analysis) · PR #2 (test/screenshots-flow)</span>
+            <span class="feature-badge sage">第 10 課 · 流程與截圖驗證</span>
+          </div>
+          <h3>建立完整使用流程規格，透過記憶體隔離擷取 6 大狀態實機截圖</h3>
+          <p>先以 PR #1 盤點入口到資料源與 6 大關鍵畫面狀態；再以 PR #2 透過 <code>-UITestMode</code> 純記憶體 SwiftData 隔離實作自動化截圖驗證（6/6 驗收通過）。</p>
+        </div>
+
+        <div class="tl-item sage">
+          <div class="tl-meta">
+            <span class="tl-date">2026-11-17</span>
+            <span class="code-pill">branch test/scripts (f1e8e81)</span>
+            <span class="feature-badge sage">第 11 課 · 自動化測試與 CI</span>
+          </div>
+          <h3>建立 Unit Tests、重啟持久化 E2E、驗證腳本與 GitHub Actions CI</h3>
+          <p>抽出 <code>CardValidation</code> 進行 Swift Testing 紅綠燈驗證（4 案例），撰寫 <code>DeckPersistenceE2ETests</code> 驗證關閉重開持久化，並完成 <code>scripts/verify.sh</code> 與 <code>ci/verify.yml</code>。</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-meta">
+            <span class="tl-date">2026-12-08</span>
+            <span class="code-pill">v1.2 Final Polish</span>
+            <span class="feature-badge crimson">期末最終打磨</span>
+          </div>
+          <h3>導入 SRS 分庫到期複習、三種學習模式、正式定名 MyCard 與 11 項 XCTest</h3>
+          <p>深度 Code Review 後修復 90° 真實 3D 翻轉、未翻面防誤滑、Streak 斷更歸零、TTS AudioSession 釋放、全形逗號去重、搜尋定位展開與學習頁頂部按鈕防壓縮；實作依單字庫分本的 SRS 到期複習（保留「全部一起」跨庫模式）、反向／聽力模式，將專案與檔案正式更名為 <code>MyCard</code> 並通過 11 項核心單元測試全綠燈。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. App Architecture & Tech Specs -->
+  <section class="block" id="architecture">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow slate">05 / App Architecture & Technical Specs</p>
+          <h2>App 架構、資料流與技術選型</h2>
+          <p class="sec-lead">採用清晰的 MVVM 單向資料流搭配 SwiftData 本地資料庫，確保視圖層無資料庫耦合、核心業務邏輯可注入時間與記憶體資料庫進行單元測試。</p>
+        </div>
+      </div>
+
+      <!-- Inline SVG Architecture Diagram -->
+      <div class="diagram-box" role="img" aria-label="MyCard App 架構與資料流圖">
+        <svg viewBox="0 0 920 330" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <style>
+            .d-box { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; rx: 12; }
+            .d-box-accent { fill: var(--surface); stroke: var(--crimson); stroke-width: 1.6; rx: 12; }
+            .d-box-sage { fill: var(--surface); stroke: var(--sage); stroke-width: 1.6; rx: 12; }
+            .d-box-slate { fill: var(--surface); stroke: var(--slate); stroke-width: 1.6; rx: 12; }
+            .d-title { font-size: 13px; font-weight: 700; fill: var(--text-primary); font-family: -apple-system, sans-serif; }
+            .d-sub { font-size: 11px; fill: var(--text-secondary); font-family: -apple-system, sans-serif; }
+            .d-tag { font-size: 10px; font-weight: 600; fill: var(--crimson); font-family: ui-monospace, monospace; }
+            .d-line { stroke: var(--text-muted); stroke-width: 1.6; fill: none; }
+          </style>
+
+          <!-- Layer 1: Views -->
+          <rect x="20" y="24" width="230" height="280" class="d-box"/>
+          <text x="38" y="50" class="d-tag">VIEW LAYER (SwiftUI)</text>
+          <rect x="36" y="66" width="198" height="44" class="d-box-accent"/>
+          <text x="50" y="85" class="d-title">HomeView / StatsView</text>
+          <text x="50" y="101" class="d-sub">SRS 到期入口 · Streak · 掌握圖表</text>
+
+          <rect x="36" y="122" width="198" height="44" class="d-box-accent"/>
+          <text x="50" y="141" class="d-title">DeckList / DeckDetail</text>
+          <text x="50" y="157" class="d-sub">跨庫搜尋定位 · 排序 · 標籤篩選</text>
+
+          <rect x="36" y="178" width="198" height="44" class="d-box-accent"/>
+          <text x="50" y="197" class="d-title">StudyView (3D 翻卡核心)</text>
+          <text x="50" y="213" class="d-sub">標準 / 反向 / 聽力 · Undo · 手勢</text>
+
+          <rect x="36" y="234" width="198" height="52" class="d-box-accent"/>
+          <text x="50" y="254" class="d-title">Add/Edit Forms</text>
+          <text x="50" y="270" class="d-sub">防呆驗證 · 連續建卡 · 共用 Picker</text>
+
+          <!-- Layer 2: ViewModel & Services -->
+          <rect x="320" y="24" width="260" height="170" class="d-box-sage"/>
+          <text x="338" y="50" class="d-tag" style="fill:var(--sage);">STATE &amp; DOMAIN (@MainActor)</text>
+          <text x="338" y="74" class="d-title">DeckStore (ObservableObject)</text>
+          <text x="338" y="94" class="d-sub">• @Published decks / studyStats</text>
+          <text x="338" y="112" class="d-sub">• CRUD + Legacy UserDefaults 遷移</text>
+          <text x="338" y="130" class="d-sub">• recordReview() / undoReview()</text>
+          <text x="338" y="148" class="d-sub">• SRS 間隔排程 &amp; 有效 Streak 計算</text>
+          <text x="338" y="166" class="d-sub">• totalDueCards / allDueCards</text>
+
+          <rect x="320" y="212" width="260" height="92" class="d-box-slate"/>
+          <text x="338" y="236" class="d-tag" style="fill:var(--slate);">AUDIO &amp; NLP SERVICE</text>
+          <text x="338" y="258" class="d-title">SpeechManager (Singleton)</text>
+          <text x="338" y="276" class="d-sub">• NLLanguageRecognizer + 假名上下文偵測</text>
+          <text x="338" y="292" class="d-sub">• AVSpeechSynthesizerDelegate 釋放音訊</text>
+
+          <!-- Layer 3: Persistence -->
+          <rect x="650" y="24" width="250" height="280" class="d-box"/>
+          <text x="668" y="50" class="d-tag" style="fill:var(--ochre);">PERSISTENCE LAYER (SwiftData)</text>
+          <rect x="666" y="68" width="218" height="62" class="d-box-slate"/>
+          <text x="680" y="89" class="d-title">@Model Deck (1 : N)</text>
+          <text x="680" y="106" class="d-sub">name · colorTheme · dueCount</text>
+          <text x="680" y="121" class="d-sub">@Relationship(deleteRule: .cascade)</text>
+
+          <rect x="666" y="144" width="218" height="72" class="d-box-slate"/>
+          <text x="680" y="165" class="d-title">@Model FlashCard</text>
+          <text x="680" y="182" class="d-sub">word · definition · example · tags</text>
+          <text x="680" y="198" class="d-sub">masteryLevel (0–5) · nextReviewDate</text>
+
+          <rect x="666" y="230" width="218" height="56" class="d-box-slate"/>
+          <text x="680" y="251" class="d-title">@Model StudyStatsRecord</text>
+          <text x="680" y="268" class="d-sub">totalReviews · correct · streak · lastStudied</text>
+
+          <!-- Arrows -->
+          <path d="M 250 110 L 316 110" class="d-line" marker-end="url(#arr)" style="color:var(--text-muted);"/>
+          <path d="M 316 132 L 250 132" class="d-line" marker-end="url(#arr)" style="color:var(--sage);stroke:var(--sage);"/>
+          <text x="256" y="103" class="d-sub">Intent</text>
+          <text x="256" y="148" class="d-sub" style="fill:var(--sage);">@Published</text>
+
+          <path d="M 250 245 L 316 245" class="d-line" marker-end="url(#arr)" style="color:var(--slate);stroke:var(--slate);"/>
+          <text x="262" y="238" class="d-sub" style="fill:var(--slate);">speak()</text>
+
+          <path d="M 580 110 L 646 110" class="d-line" marker-end="url(#arr)" style="color:var(--text-muted);"/>
+          <path d="M 646 132 L 580 132" class="d-line" marker-end="url(#arr)" style="color:var(--ochre);stroke:var(--ochre);"/>
+          <text x="587" y="103" class="d-sub">save()</text>
+          <text x="587" y="148" class="d-sub" style="fill:var(--ochre);">fetch()</text>
+        </svg>
+      </div>
+
+      <!-- Technical Choice Rationale -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>技術模組</th>
+              <th>採用方案</th>
+              <th>選型原因與工程取捨</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>UI 框架</strong></td>
+              <td><code>SwiftUI</code> (iOS 17+)</td>
+              <td>宣告式語法適合快速迭代、即時 Preview 與狀態驅動，原生支援 3D 翻轉、觸覺回饋與深淺色動態色彩。</td>
+            </tr>
+            <tr>
+              <td><strong>本地資料庫</strong></td>
+              <td><code>SwiftData</code> (SQLite)</td>
+              <td>取代初期 <code>UserDefaults</code> JSON 序列化，支援一對多關聯級聯刪除（<code>.cascade</code>）、欄位新增輕量遷移，且能以 <code>isStoredInMemoryOnly: true</code> 完美隔離單元測試。</td>
+            </tr>
+            <tr>
+              <td><strong>語音與語系</strong></td>
+              <td><code>AVFoundation</code> + <code>NaturalLanguage</code></td>
+              <td>完全免費離線運作；以字元集（平假名／片假名／諺文）結合例句上下文補強 <code>NLLanguageRecognizer</code> 對短單字與純漢字日文的識別準確度。</td>
+            </tr>
+            <tr>
+              <td><strong>使用者偏好</strong></td>
+              <td><code>@AppStorage</code></td>
+              <td>將「換卡自動發音」與「慢速語速（0.75x）」等輕量設定跨 Session 記憶，避免寫入主資料庫造成額外 I/O。</td>
+            </tr>
+            <tr>
+              <td><strong>自動化測試</strong></td>
+              <td><code>XCTest</code> + <code>Swift Testing</code> + <code>XCUITest</code></td>
+              <td>涵蓋純邏輯驗證（SRS、Streak、標籤、語言偵測）與真實模擬器重啟持久化 E2E，並搭配 <code>scripts/verify.sh</code> 與 GitHub Actions CI。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. UI Structure & State -->
+  <section class="block" id="ui-structure">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow slate">06 / UI Structure & State Management</p>
+          <h2>UI 畫面結構與狀態驅動關係</h2>
+          <p class="sec-lead">採三頁籤扁平化主導覽降低學習成本，所有「專注任務」（翻卡複習、新增／編輯表單）皆以 Modal Sheet 隔離，避免分心。</p>
+        </div>
+      </div>
+
+      <!-- Inline SVG Navigation Tree -->
+      <div class="diagram-box" role="img" aria-label="MyCard UI 導覽階層圖">
+        <svg viewBox="0 0 920 290" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .u-root { fill: var(--text-primary); rx: 10; }
+            .u-root-t { fill: var(--btn-text); font-size: 12px; font-weight: 700; font-family: -apple-system, sans-serif; }
+            .u-tab { fill: var(--surface); stroke: var(--crimson); stroke-width: 1.5; rx: 10; }
+            .u-sub { fill: var(--surface); stroke: var(--border); stroke-width: 1.4; rx: 10; }
+            .u-modal { fill: var(--surface-2); stroke: var(--sage); stroke-width: 1.4; stroke-dasharray: 5 3; rx: 10; }
+            .u-t { fill: var(--text-primary); font-size: 12px; font-weight: 600; font-family: -apple-system, sans-serif; }
+            .u-s { fill: var(--text-secondary); font-size: 10.5px; font-family: -apple-system, sans-serif; }
+            .u-l { stroke: var(--text-muted); stroke-width: 1.4; fill: none; }
+          </style>
+
+          <!-- Root -->
+          <rect x="335" y="14" width="250" height="40" class="u-root"/>
+          <text x="460" y="39" text-anchor="middle" class="u-root-t">MyCardApp → ContentView (TabView)</text>
+
+          <!-- Connectors Root -> 3 Tabs -->
+          <path d="M 460 54 L 460 72 M 160 72 L 760 72 M 160 72 L 160 92 M 460 72 L 460 92 M 760 72 L 760 92" class="u-l"/>
+
+          <!-- Tab 0 -->
+          <rect x="40" y="92" width="240" height="58" class="u-tab"/>
+          <text x="160" y="115" text-anchor="middle" class="u-t">Tab 0 · HomeView（首頁）</text>
+          <text x="160" y="135" text-anchor="middle" class="u-s">今日進度 · SRS 到期卡 · 快速複習</text>
+
+          <!-- Tab 1 -->
+          <rect x="340" y="92" width="240" height="58" class="u-tab"/>
+          <text x="460" y="115" text-anchor="middle" class="u-t">Tab 1 · DeckListView（單字庫）</text>
+          <text x="460" y="135" text-anchor="middle" class="u-s">跨庫搜尋 · 字卡庫清單 · 長按選單</text>
+
+          <!-- Tab 2 -->
+          <rect x="640" y="92" width="240" height="58" class="u-tab"/>
+          <text x="760" y="115" text-anchor="middle" class="u-t">Tab 2 · StatsView（學習統計）</text>
+          <text x="760" y="135" text-anchor="middle" class="u-s">總覽 · 互動掌握度圖表 · 成就徽章</text>
+
+          <!-- Connectors from Tab 0 & Tab 1 -->
+          <path d="M 110 150 L 110 194" class="u-l"/>
+          <path d="M 210 150 L 210 194" class="u-l"/>
+          <path d="M 460 150 L 460 194" class="u-l"/>
+          <path d="M 550 150 L 550 172 L 710 172 L 710 194" class="u-l"/>
+
+          <!-- Child Views -->
+          <rect x="20" y="194" width="168" height="72" class="u-modal"/>
+          <text x="104" y="218" text-anchor="middle" class="u-t">.sheet StudyView</text>
+          <text x="104" y="236" text-anchor="middle" class="u-s">分單字庫 / 全部一起到期</text>
+          <text x="104" y="252" text-anchor="middle" class="u-s">標準 · 反向 · 聽力</text>
+
+          <rect x="200" y="194" width="140" height="72" class="u-modal"/>
+          <text x="270" y="218" text-anchor="middle" class="u-t">.sheet AddDeck</text>
+          <text x="270" y="236" text-anchor="middle" class="u-s">空狀態快速建立</text>
+          <text x="270" y="252" text-anchor="middle" class="u-s">色票預覽</text>
+
+          <rect x="356" y="194" width="228" height="72" class="u-sub"/>
+          <text x="470" y="218" text-anchor="middle" class="u-t">Push · DeckDetailView</text>
+          <text x="470" y="236" text-anchor="middle" class="u-s">ScrollViewReader 搜尋自動定位展開</text>
+          <text x="470" y="252" text-anchor="middle" class="u-s">4 種排序 · #標籤過濾 · 下次複習日</text>
+
+          <rect x="602" y="194" width="280" height="72" class="u-modal"/>
+          <text x="742" y="218" text-anchor="middle" class="u-t">.sheet AddCard / EditCard / EditDeck</text>
+          <text x="742" y="236" text-anchor="middle" class="u-s">共用 Picker 元件 · 防呆驗證 · 試聽發音</text>
+          <text x="742" y="252" text-anchor="middle" class="u-s">連續新增下一張 · .alert 二次刪除確認</text>
+        </svg>
+      </div>
+
+      <!-- State -> UI Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>狀態層級</th>
+              <th>關鍵狀態屬性</th>
+              <th>如何驅動畫面與互動</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>全域資料狀態</strong></td>
+              <td><code>@EnvironmentObject DeckStore</code><br>(<code>decks</code>, <code>studyStats</code>)</td>
+              <td>單一真實來源；翻卡評分或 CRUD 後即時刷新首頁掌握率、到期張數、統計圖表與列表。</td>
+            </tr>
+            <tr>
+              <td><strong>跨次持久化設定</strong></td>
+              <td><code>@AppStorage</code><br>(<code>autoPlayOnStudy</code>, <code>isSlowMode</code>)</td>
+              <td>控制學習頁進卡自動朗讀與 0.75x 慢速語音，切換當下立即生效且重啟 App 後保持。</td>
+            </tr>
+            <tr>
+              <td><strong>學習流程狀態</strong></td>
+              <td><code>studyMode</code>, <code>studyScope</code>, <code>isFlipped</code>, <code>flipDegree</code>, <code>isTransitioning</code>, <code>reviewHistory</code></td>
+              <td>決定正反面題型（標準／反向／聽力）、90° 翻轉角度、翻面後解鎖滑動評分、防止連點重複計分及支援多步 Undo。</td>
+            </tr>
+            <tr>
+              <td><strong>防呆與導覽狀態</strong></td>
+              <td><code>canSave</code>, <code>deckPendingDelete</code>, <code>cardPendingDelete</code>, <code>highlightedCardId</code></td>
+              <td>即時停用無效表單按鈕、觸發不可逆刪除的二次確認 Alert，以及跨庫搜尋進入詳情後自動捲動並展開該卡。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. AI Collaboration & Verification -->
+  <section class="block" id="ai-verification">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow sage">07 / AI Collaboration & Ownership Loop Evidence</p>
+          <h2>AI 協作方法與驗證成果紀錄</h2>
+          <p class="sec-lead">實踐課程核心「成果掌握循環（Ownership Loop）」：每次變更都先盤點現況、明確定義規格、以獨立 Git 分支交給 Agent 實作，最後透過截圖、紅綠燈測試與 CI 提出客觀證據。</p>
+        </div>
+      </div>
+
+      <!-- Ownership Loop Visual -->
+      <div class="grid-4" style="margin-bottom:28px;">
+        <div class="card">
+          <p class="eyebrow" style="margin-bottom:4px;">STEP 01–02</p>
+          <h3 style="font-size:0.95rem;margin-bottom:6px;">理解現況 → 明確規格</h3>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">讓 AI 先讀專案原始碼與 Git 紀錄，產出 5 大 UX 痛點分析與 6 大畫面狀態表，再決定修改邊界。</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow ochre" style="margin-bottom:4px;">STEP 03</p>
+          <h3 style="font-size:0.95rem;margin-bottom:6px;">分支開發與小步實作</h3>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">善用獨立分支與 Worktree（<code>docs-user-flow-analysis</code>、<code>test/screenshots-flow</code>、<code>test/scripts</code>）隔離每次實驗。</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow sage" style="margin-bottom:4px;">STEP 04</p>
+          <h3 style="font-size:0.95rem;margin-bottom:6px;">多層次客觀驗證</h3>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">不輕信「應該會動」：執行 <code>xcodebuild</code> 零警告編譯、Simulator 截圖驗收、刻意紅燈測試與 11 項 XCTest。</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow slate" style="margin-bottom:4px;">STEP 05</p>
+          <h3 style="font-size:0.95rem;margin-bottom:6px;">Review 與掌握成果</h3>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">每次 PR 與版本皆留下 Recap 與證據文件，發現 AI 遺漏（如未翻面可滑動、截圖卡在過場動畫）立即修正重驗。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Evidence Tabs -->
+      <div class="card">
+        <div class="tab-bar" role="tablist">
+          <button class="pill-btn active" data-ev-tab="ev-v12" type="button">v1.2 · 11 項 XCTest 全綠燈</button>
+          <button class="pill-btn" data-ev-tab="ev-l11" type="button">第 11 課 · 紅綠燈 + E2E + CI (test/scripts)</button>
+          <button class="pill-btn" data-ev-tab="ev-pr2" type="button">第 10 課 · 6 狀態截圖驗證 (PR #2)</button>
+          <button class="pill-btn" data-ev-tab="ev-pr1" type="button">第 10 課 · 流程分析報告 (PR #1)</button>
+        </div>
+
+        <!-- Tab 1: v1.2 XCTest -->
+        <div class="tab-panel active" id="ev-v12">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:1.02rem;">v1.2 單元測試驗證結果（<code>MyCardTests.swift</code>）</h3>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">執行環境：iPhone 17 Simulator (iOS 26.5) · 共享 Scheme <code>MyCard</code></p>
+            </div>
+            <span class="ev-status pass">✓ 11 / 11 PASSED · 0 Failures · 0 Warnings</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>測試案例 (Test Case)</th>
+                  <th>驗證重點</th>
+                  <th>結果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>testReviewIntervalDaysByMasteryLevel</code></td><td>驗證 Lv.0–Lv.5 對應 0 / 1 / 3 / 7 / 14 / 30 天 SRS 間隔</td><td><span class="ev-status pass" style="margin:0;">PASS</span></td></tr>
+                <tr><td><code>testIsDueForReviewAndDescription</code></td><td>驗證未複習／到期／明天／7 天後複習文字與到期布林判定</td><td><span class="ev-status pass" style="margin:0;">PASS</span></td></tr>
+                <tr><td><code>testRecordReviewCorrectSchedulesNextReviewAndUpdatesStats</code></td><td>答對後熟練度 +1、依起始日排定下次複習日、統計正確累加</td><td><span class="ev-status pass" style="margin:0;">PASS</span></td></tr>
+                <tr><td><code>testRecordReviewIncorrectDropsMasteryAndKeepsCardDue</code></td><td>答錯後熟練度 -1 且維持當日到期狀態</td><td><span class="ev-status pass" style="margin:0;">PASS</span></td></tr>
+                <tr><td><code>testUndoReviewRestoresCardAndStreakState</code></td><td>Undo 完整還原熟練度、複習日、SRS 排程、Streak 與最後學習日</td><td><span class="ev-status pass" style="margin:0;">PASS</span></td></tr>
+                <tr><td><code>testStreakAcrossConsecutiveAndMissedDays</code></td><td>同日不重複加天、隔日 +1、跨日斷更立即歸零、重啟後重計為 1</td><td><span class="ev-status pass" style="margin:0;">PASS</span></td></tr>
+                <tr><td><code>testParseTagsSupportsFullWidthSeparatorsAndDeduplicates</code></td><td>支援半形 <code>,</code>、全形 <code>，</code>、頓號 <code>、</code> 與不分大小寫順序去重</td><td><span class="ev-status pass" style="margin:0;">PASS</span></td></tr>
+                <tr><td><code>testSmartHintStandardClozeHidesTargetWord</code> / <code>WithoutExample</code> / <code>ReverseMode</code></td><td>三種情境提示皆正確挖空目標字或遮罩釋義，不直接劇透答案</td><td><span class="ev-status pass" style="margin:0;">PASS (×3)</span></td></tr>
+                <tr><td><code>testSpeechManagerLanguageDetection</code></td><td>精準識別英（en-US）、日假名／純漢字上下文（ja-JP）、韓（ko-KR）、繁中（zh-TW）</td><td><span class="ev-status pass" style="margin:0;">PASS</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre class="code-block">Test Suite 'MyCardTests' passed at 2026-12-08 11:41:33.544.
+    Executed 11 tests, with 0 failures (0 unexpected) in 0.108 (0.114) seconds
+** TEST SUCCEEDED **</pre>
+        </div>
+
+        <!-- Tab 2: Lesson 11 -->
+        <div class="tab-panel" id="ev-l11">
+          <h3 style="font-size:1.02rem;margin-bottom:6px;">第 11 課自動化測試與 CI（分支 <code>test/scripts</code> · Commit <code>f1e8e81</code>）</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);">在不重寫 App 架構前提下抽出 <code>CardValidation.swift</code>，落實「刻意紅燈 → 恢復綠燈」驗證、重啟持久化 E2E 測試與 GitHub Actions CI 守門員。</p>
+
+          <div class="evidence-split">
+            <div class="ev-box red">
+              <span class="ev-status fail">刻意紅燈階段 (FAILED)</span>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">刻意將純空白輸入的測試預期改為 <code>#expect(isValid == true)</code>，確認斷言能精準捕捉 <code>(isValid → false) != true</code> 並失敗，排除空殼測試。</p>
+            </div>
+            <div class="ev-box green">
+              <span class="ev-status pass">恢復綠燈階段 (PASSED)</span>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">恢復正確預期後，4 個 Swift Testing 案例（正常／無效／純空白邊界／字卡庫名稱）與 <code>DeckPersistenceE2ETests</code>（建立→終止→重啟驗證留存）全數通過並產出 <code>.xcresult</code>。</p>
+            </div>
+          </div>
+
+          <pre class="code-block"># 一鍵驗證腳本 (scripts/verify.sh) 與 CI 流程 (ci/verify.yml)
+bash scripts/verify.sh build|unit|e2e|all
+# → 自動偵測可用 Simulator UDID、執行 build-for-testing → Unit → E2E
+# → 輸出 context.txt / build.log / unit.xcresult / e2e.xcresult 並於 PR 上傳 Artifacts</pre>
+        </div>
+
+        <!-- Tab 3: PR #2 -->
+        <div class="tab-panel" id="ev-pr2">
+          <h3 style="font-size:1.02rem;margin-bottom:6px;">PR #2：六大關鍵畫面狀態實機截圖驗證（<code>test/screenshots-flow</code> → Merged to <code>main</code>）</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">以 <code>-UITestMode</code> 切換 SwiftData 為純記憶體容器（100% 不汙染實體資料庫），搭配 <code>xcrun simctl io screenshot</code> 在 iPhone Simulator 擷取 6 張 1179×2556 原生畫面並完成人工逐張驗收（6/6 成功）。</p>
+          <ul class="clean-list sage">
+            <li><code>01-empty.png</code>：驗證字卡庫為空時顯示紙匣圖示與「建立／載入範例」引導。</li>
+            <li><code>02-active-data.png</code>：驗證翻卡正面單字、詞性、難度、熟練度圓點與發音按鈕。</li>
+            <li><code>03-input-error.png</code>：驗證必填留白時 <code>canSave == false</code>，雙儲存按鈕反灰停用。</li>
+            <li><code>04-completed.png</code>：驗證結算面板正確率進度條與「只重練答錯的單字」入口。</li>
+            <li><code>05-settings-toggle.png</code>：驗證自動發音開關與「待加強」篩選即時連動。</li>
+            <li><code>06-reopen.png</code>：驗證冷啟動後連續天數、掌握率與正確率完整還原。</li>
+          </ul>
+        </div>
+
+        <!-- Tab 4: PR #1 -->
+        <div class="tab-panel" id="ev-pr1">
+          <h3 style="font-size:1.02rem;margin-bottom:6px;">PR #1：核心使用流程與狀態分析報告（<code>docs-user-flow-analysis</code> → Merged to <code>main</code>）</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">產出 232 行 <code>docs/user_flow_analysis.md</code>，從 <code>ASCIIFlashCardsApp</code> 入口逐層追蹤至 SwiftData 持久化，並嚴格區分「從原始碼確認」與「仍待真機確認」的證據等級。</p>
+          <ul class="clean-list sage">
+            <li>定義標準 Happy Path（前置條件 → 7 步使用者操作 → 預期畫面 → 資料庫成功條件）。</li>
+            <li>完整條列 6 大關鍵畫面狀態之測試資料、進入步驟、預期結果與還原步驟，作為 PR #2 截圖驗收依據。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Outcomes, Trade-offs, Limits & Next Steps -->
+  <section class="block" id="reflection">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">08 / Outcomes, Trade-offs & Reflection</p>
+          <h2>成果總結、踩坑經驗、已知限制與下一步</h2>
+          <p class="sec-lead">誠實回顧本學期開發過程中的關鍵工程取捨與真實修錯紀錄，作為後續持續演進的方向。</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="font-size:1rem;margin-bottom:10px;color:var(--sage);">✓ 開發中解決的關鍵問題</h3>
+          <ul class="clean-list sage">
+            <li><strong>深色模式白底白字：</strong>新增動態色 <code>Color.mujiButtonText</code>（淺色純白、深色炭黑）徹底修復高對比可讀性。</li>
+            <li><strong>純漢字日文發音誤判：</strong>將例句作為上下文傳入 <code>SpeechManager</code>，偵測假名即切 <code>ja-JP</code>。</li>
+            <li><strong>背景音樂音量被鎖死：</strong>實作 <code>AVSpeechSynthesizerDelegate</code> 於播完後主動停用 AudioSession。</li>
+            <li><strong>防呆與排版細節：</strong>修復未翻面誤滑計分、連續天數斷更未歸零、全形逗號標籤黏連、學習頁頂部按鈕窄寬度文字壓縮，並將今日到期複習由全庫混複習優化為「依單字庫分本 + 全部一起」。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem;margin-bottom:10px;color:var(--ochre);">△ 已知限制（Honest Scope）</h3>
+          <ul class="clean-list">
+            <li><strong>僅限單機離線：</strong>尚未串接 iCloud / CloudKit，換機或 iPad 尚未自動同步。</li>
+            <li><strong>無批次匯入介面：</strong>大量單字目前透過「儲存並繼續新增」建立，尚未支援 CSV / Anki 匯入。</li>
+            <li><strong>動態字體支援：</strong>核心按鈕已達 44pt 觸控規範，但多數文字仍採固定 pt 大小，超大無障礙字體排版仍可再強化。</li>
+            <li><strong>分支整併待同步：</strong>第 11 課 <code>test/scripts</code> 的 E2E 與 CI 腳本尚未合併進 <code>main</code>，後續將與 v1.2 整併為單一主線。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem;margin-bottom:10px;color:var(--slate);">→ 下一步發展規劃</h3>
+          <ul class="clean-list">
+            <li><strong>CloudKit 同步與備份：</strong>利用 SwiftData 原生 CloudKit 整合，實現 iPhone / iPad / Mac 無縫同步。</li>
+            <li><strong>CSV 批次匯入與分享：</strong>支援貼上表格或匯出字卡庫檔案，降低大規模背考建卡門檻。</li>
+            <li><strong>iOS Widget 與每日提醒：</strong>在桌面小工具顯示「今日待複習 N 張」與連續天數，強化學習留存。</li>
+            <li><strong>TestFlight 上架實測：</strong>邀請同學試用收集真實回饋，完成從開發到分發的最後一哩路。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong>MyCard</strong> · AI App 開發期末專題展示與工作報告<br>
+        <span>Author: JaySJH · Version 1.2 · Built with SwiftUI, SwiftData &amp; AI Ownership Loop</span>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <a href="https://github.com/JaySJH/MyCard" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:var(--slate);font-weight:500;">GitHub Repository ↗</a>
+        <a href="#top" style="text-decoration:none;color:var(--text-primary);font-weight:500;">回到頂端 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截圖放大檢視">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="關閉">✕</button>
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="">
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lbTitle" style="display:block;"></strong>
+          <span id="lbDesc" style="font-size:0.78rem;color:#C9C5BE;"></span>
+        </div>
+        <a id="lbDownload" href="" download class="btn btn-sm" style="background:#fff;color:#1C1B1A;flex-shrink:0;">下載 PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">已複製到剪貼簿</div>
+
+  <script>
+    // Theme Toggle (Light / Dark matching App)
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const savedTheme = localStorage.getItem('mycard_report_theme');
+    if (savedTheme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeLabel.textContent = '淺色';
+    }
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('mycard_report_theme', next);
+      themeLabel.textContent = next === 'dark' ? '淺色' : '深色';
+    });
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(id) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt).then(() => showToast('已複製簡介文案 ✓'));
+    }
+
+    function copyRaw(str) {
+      navigator.clipboard.writeText(str).then(() => showToast(`已複製色碼 ${str} ✓`));
+    }
+
+    // Screenshot Filter
+    document.querySelectorAll('[data-shot-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-shot-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-shot-filter');
+        document.querySelectorAll('#shotGrid .shot-card').forEach(card => {
+          const cat = card.getAttribute('data-category');
+          card.style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Evidence Tabs
+    document.querySelectorAll('[data-ev-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-ev-tab]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-ev-tab');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    // Lightbox
+    function openLightbox(src, title, desc) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbImg').alt = title;
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lbDesc').textContent = desc;
+      document.getElementById('lbDownload').href = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Scroll Spy for Presentation Nav
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
