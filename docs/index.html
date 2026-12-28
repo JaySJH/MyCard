@@ -861,6 +861,7 @@
       .nav-group-tag, .nav-divider { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="assets/interactive-app.css">
 </head>
 <body>
 
@@ -877,6 +878,8 @@
         <span class="nav-group-tag">對外展示</span>
         <a class="nav-link" href="#overview">簡介</a>
         <a class="nav-link" href="#features">核心功能</a>
+        <a class="nav-link" href="#walkthrough">操作動畫</a>
+        <a class="nav-link" href="#interactive-demo">線上試玩</a>
         <a class="nav-link" href="#screenshots">實機截圖</a>
         <a class="nav-link" href="#presskit">Press Kit</a>
         <span class="nav-divider"></span>
@@ -926,6 +929,8 @@
         </p>
 
         <div class="cta-row">
+          <a href="#interactive-demo" class="btn btn-crimson">立即線上試玩 ▶</a>
+          <a href="#walkthrough" class="btn btn-secondary">觀看操作動畫</a>
           <a href="#screenshots" class="btn btn-primary">瀏覽實機截圖 ↓</a>
           <a href="#presskit" class="btn btn-secondary">下載 Press Kit 素材</a>
           <a href="#journey" class="btn btn-secondary">前往學期工作報告 →</a>
@@ -1011,6 +1016,133 @@
           <h3>視覺化儀表板與有效連續天數</h3>
           <p>互動式掌握度柱狀圖（Lv.0–Lv.5 輕點檢視佔比）、各字卡庫進度追蹤、學習成就徽章，以及會隨跨日中斷自動校正的「連續學習天數（Effective Streak）」。</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.5 Animated Feature Walkthrough Theatre -->
+  <section class="block" id="walkthrough">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow ochre">02 / Animated Walkthroughs</p>
+          <h2>功能操作動畫說明</h2>
+          <p class="sec-lead">以類似產品教學影片的時間軸動畫，完整演示 MyCard v1.2 六大核心功能操作。支援播放／暫停、拖拉時間軸跳轉、倍速播放，並可一鍵跳到下方互動版親手試用。</p>
+        </div>
+      </div>
+
+      <div class="wt-layout">
+        <div class="wt-playlist" id="wtPlaylist" aria-label="功能動畫章節清單"></div>
+
+        <div class="wt-theatre" aria-label="動畫播放器">
+          <div class="wt-stage-meta">
+            <strong id="wtNowTitle" style="font-size:0.9rem;">01 · SRS 今日到期複習與首頁儀表板</strong>
+            <span class="wt-live-pill" id="wtLivePill"><span class="wt-live-dot"></span><span>已暫停</span></span>
+          </div>
+
+          <div class="wt-phone-wrap">
+            <div class="mc-device-shell">
+              <div class="mc-device-screen" id="wtDeviceScreen">
+                <div class="mc-status-bar">
+                  <span>9:41</span>
+                  <span class="mc-dynamic-island"></span>
+                  <span class="mc-status-icons">5G ▮▮▮</span>
+                </div>
+                <div class="wt-viewport" id="wtStageViewport"></div>
+                <div class="wt-cursor" id="wtCursor"></div>
+                <div class="mc-home-indicator"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wt-subtitle-box">
+            <div class="wt-sub-top">
+              <span class="wt-sub-step" id="wtSubStep">步驟 1 / 5</span>
+              <button class="wt-jump-link" id="wtJumpCurrentBtn" type="button">在互動版試用此功能 →</button>
+            </div>
+            <div class="wt-sub-text" id="wtSubText">首頁顯示今日進度、掌握率與「今日到期複習」分庫清單。</div>
+          </div>
+
+          <div class="wt-controls">
+            <div class="wt-scrubber" id="wtScrubber" aria-label="拖拉進度條">
+              <div class="wt-track">
+                <div class="wt-track-fill" id="wtTrackFill"></div>
+                <div id="wtMarkers"></div>
+              </div>
+            </div>
+
+            <div class="wt-ctrl-row">
+              <div class="wt-ctrl-left">
+                <button class="wt-btn" id="wtPrevBtn" type="button" title="上一章">⏮</button>
+                <button class="wt-btn play" id="wtPlayBtn" type="button">▶ 播放</button>
+                <button class="wt-btn" id="wtNextBtn" type="button" title="下一章">⏭</button>
+                <span class="wt-time" id="wtTime">00:00 / 00:13</span>
+              </div>
+              <div class="wt-ctrl-right">
+                <div class="wt-speed-group" role="group" aria-label="播放速度">
+                  <button class="wt-speed-btn" type="button" data-speed="0.75">0.75x</button>
+                  <button class="wt-speed-btn active" type="button" data-speed="1">1x</button>
+                  <button class="wt-speed-btn" type="button" data-speed="1.5">1.5x</button>
+                </div>
+                <button class="wt-btn active" id="wtAutoBtn" type="button" title="自動連播下一章">連播</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.8 Interactive Web App Replica -->
+  <section class="block" id="interactive-demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow sage">03 / Interactive Web App</p>
+          <h2>MyCard 網頁互動體驗版</h2>
+          <p class="sec-lead">完整重現 iOS 原生 App 所有功能（SRS 分庫到期排程、3D 翻卡滑動評分、標準／反向／聽力模式、自動多語發音、連續建卡、跨庫搜尋、互動統計與成就）。<strong>僅於記憶體運行，不會永久儲存任何資料，重新整理即可還原。</strong></p>
+        </div>
+      </div>
+
+      <div class="sandbox-layout" id="mcSandboxLayout">
+        <div class="sandbox-device-col">
+          <div class="mc-device-shell interactive" id="mcDeviceShell">
+            <div class="mc-device-screen">
+              <div class="mc-status-bar">
+                <span>9:41</span>
+                <span class="mc-dynamic-island"></span>
+                <span class="mc-status-icons">5G ▮▮▮</span>
+              </div>
+              <div class="mc-app-root" id="mycard-app-mount"></div>
+              <div class="mc-home-indicator"></div>
+            </div>
+          </div>
+
+          <div class="sandbox-toolbar">
+            <button class="btn btn-secondary btn-sm" id="mcResetBtn" type="button">↺ 重設範例資料</button>
+            <button class="btn btn-secondary btn-sm" id="mcExpandBtn" type="button">放大寬螢幕檢視</button>
+          </div>
+        </div>
+
+        <aside class="sandbox-sidebar">
+          <div class="sandbox-panel" id="mycard-checklist-mount"></div>
+
+          <div class="sandbox-panel">
+            <h3><span>翻卡模式鍵盤快捷鍵</span><span class="mc-badge slate">StudyView</span></h3>
+            <p class="sandbox-note">除了滑鼠點擊與觸控左右滑動卡片，在學習視窗中也可直接使用鍵盤快速操作：</p>
+            <div class="kbd-grid">
+              <div class="kbd-row"><span class="kbd">Space</span><span>翻轉正反面</span></div>
+              <div class="kbd-row"><span class="kbd">→</span><span>標記「已記住」</span></div>
+              <div class="kbd-row"><span class="kbd">←</span><span>標記「還不熟」</span></div>
+              <div class="kbd-row"><span class="kbd">H</span><span>挖空提示燈泡</span></div>
+              <div class="kbd-row"><span class="kbd">S</span><span>朗讀單字發音</span></div>
+              <div class="kbd-row"><span class="kbd">Z</span><span>上一步 Undo</span></div>
+            </div>
+            <p class="sandbox-note" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+              💡 <strong>純記憶體沙盒說明：</strong>內建與 iOS App 相同的 <code>English Vocabulary</code>（8 張）與 <code>JLPT N3 Vocab</code>（3 張）範例資料，不會寫入 <code>localStorage</code> 或任何後端伺服器。語音發音使用瀏覽器內建 Web Speech API，支援英／日／韓／中自動偵測。
+            </p>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -1955,5 +2087,7 @@ bash scripts/verify.sh build|unit|e2e|all
     }, { rootMargin: '-30% 0px -60% 0px' });
     sections.forEach(sec => observer.observe(sec));
   </script>
+  <script src="assets/interactive-app.js"></script>
+  <script src="assets/walkthrough.js"></script>
 </body>
 </html>
