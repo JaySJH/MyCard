@@ -119,6 +119,7 @@
   --ochre: #D9A66C;
   --slate: #7E9BB2;
   --charcoal: #A39E99;
+  --header-bg: rgba(28, 27, 26, 0.92);
 }
 
 .mc-status-bar {
@@ -605,8 +606,8 @@
   transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
 }
 .wt-card-3d.flipped { transform: rotateY(180deg); }
-.wt-card-3d.swipe-left { transform: rotateY(180deg) translateX(-110px) rotate(-8deg); opacity: 0.92; }
-.wt-card-3d.swipe-right { transform: rotateY(180deg) translateX(110px) rotate(8deg); opacity: 0.92; }
+.wt-card-3d.swipe-left { transform: translateX(-88px) rotate(-6deg) rotateY(180deg); opacity: 0.92; }
+.wt-card-3d.swipe-right { transform: translateX(88px) rotate(6deg) rotateY(180deg); opacity: 0.92; }
 .wt-card-face {
   position: absolute;
   inset: 0;
